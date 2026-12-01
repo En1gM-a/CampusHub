@@ -1,0 +1,2125 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CampusHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --u: clamp(0.4px, calc(100vw / 1440), 1.4px);
+  --bg: #f7f3f1;
+  --glass: rgba(255, 255, 255, .72);
+  --glass-strong: rgba(255, 255, 255, .92);
+  --field: rgba(255, 255, 255, .9);
+  --border: rgba(74, 20, 20, .08);
+  --border-strong: rgba(74, 20, 20, .18);
+  --text: #221616;
+  --muted: #6e5f5f;
+  --faint: #7a6a6a; /* 4.8:1 on cards */
+  --accent: #8c1515;
+  --accent-fill: #8c1515;
+  --accent-soft: rgba(140, 21, 21, .1);
+  --ring: rgba(140, 21, 21, .14);
+  --ink: #7a1113;
+  --green: #11652f;
+  --green-soft: rgba(30, 160, 80, .14);
+  --green-ring: rgba(48, 209, 88, .16);
+  --amber: #8a5a00;
+  --amber-soft: rgba(255, 168, 0, .16);
+  --red: #c8102e;
+  --red-soft: rgba(200, 16, 46, .12);
+  --neutral-soft: rgba(74, 20, 20, .06);
+  --gold: #f2b705;
+  --on-gold: #3a0a0b;
+  --live: #e0182d;
+  --nav-glass: rgba(247, 243, 241, .6);
+  --side-glass: rgba(247, 243, 241, .55);
+  --top-glass: rgba(247, 243, 241, .62);
+  --row-bg: rgba(255, 255, 255, .7);
+  --row-hover: rgba(255, 255, 255, .95);
+  --spot: rgba(255, 255, 255, .55);
+  --scrim: rgba(34, 14, 14, .42);
+  --shadow: 0 12px 40px -12px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .04);
+  --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, .22), 0 2px 4px rgba(0, 0, 0, .04);
+  --shadow-btn: 0 6px 18px -6px rgba(0, 0, 0, .35);
+  --shadow-btn-hover: 0 12px 26px -8px rgba(122, 17, 19, .55);
+  --icon-filter: none;
+  --aurora-opacity: 1;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-in: cubic-bezier(.64, 0, .78, 0);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --font: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+body[data-mode="dark"] {
+  --bg: #130c0c;
+  --glass: rgba(40, 25, 25, .62);
+  --glass-strong: rgba(40, 25, 25, .94);
+  --field: rgba(54, 35, 35, .82);
+  --border: rgba(255, 226, 220, .1);
+  --border-strong: rgba(255, 226, 220, .22);
+  --text: #f7eeec;
+  --muted: #c3b1ae;
+  --faint: #a08d8a;
+  --accent: #f29b9b;
+  --accent-fill: #b3262b;
+  --accent-soft: rgba(242, 120, 120, .14);
+  --ring: rgba(242, 120, 120, .22);
+  --ink: #a61c20;
+  --green: #5fd38b;
+  --green-soft: rgba(95, 211, 139, .15);
+  --green-ring: rgba(95, 211, 139, .18);
+  --amber: #f5b94a;
+  --amber-soft: rgba(245, 185, 74, .16);
+  --red: #ff6b7d;
+  --red-soft: rgba(255, 107, 125, .16);
+  --neutral-soft: rgba(255, 226, 220, .08);
+  --nav-glass: rgba(19, 12, 12, .6);
+  --side-glass: rgba(19, 12, 12, .55);
+  --top-glass: rgba(19, 12, 12, .62);
+  --row-bg: rgba(54, 35, 35, .55);
+  --row-hover: rgba(66, 44, 44, .8);
+  --spot: rgba(255, 196, 170, .1);
+  --scrim: rgba(0, 0, 0, .6);
+  --shadow: 0 12px 40px -12px rgba(0, 0, 0, .6), 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, .7), 0 2px 4px rgba(0, 0, 0, .3);
+  --icon-filter: invert(1) hue-rotate(180deg) brightness(1.15);
+  --aurora-opacity: .38;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: none; }
+p, h1, h2, h3 { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ico-mono { filter: var(--icon-filter); }
+body.is-busy .view, body.is-busy #authNav { pointer-events: none; }
+::selection { background: rgba(140, 21, 21, .16); color: inherit; }
+body[data-mode="dark"] ::selection { background: rgba(242, 155, 155, .28); }
+input, select { caret-color: var(--accent); }
+.view { scrollbar-width: thin; scrollbar-color: rgba(122, 17, 19, .28) transparent; }
+.view::-webkit-scrollbar { width: 10px; }
+.view::-webkit-scrollbar-track { background: transparent; }
+.view::-webkit-scrollbar-thumb { background: rgba(122, 17, 19, .24); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+.view::-webkit-scrollbar-thumb:hover { background-color: rgba(122, 17, 19, .4); }
+.view:not(.is-active) *, .view:not(.is-active) *::before, .view:not(.is-active) *::after { animation-play-state: paused !important; }
+#veil { position: fixed; inset: 0; z-index: 8; pointer-events: none; background: var(--bg); opacity: 0; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+#aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: var(--aurora-opacity); transition: opacity .6s var(--ease); }
+#aurora .set { position: absolute; inset: 0; opacity: 0; }
+#aurora img { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--s) * var(--u)); height: calc(var(--s) * var(--u)); animation: breathe 14s ease-in-out infinite alternate; }
+#aurora img:nth-child(2) { animation-duration: 17s; animation-delay: -6s; }
+#aurora img:nth-child(3) { animation-duration: 20s; animation-delay: -11s; }
+@keyframes breathe { to { transform: translate3d(calc(var(--u) * 36), calc(var(--u) * 24), 0) scale(1.06); } }
+#scene { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; display: block; }
+#bloom { position: fixed; inset: 0; z-index: 9; pointer-events: none; opacity: 0;
+  background: radial-gradient(55% 55% at 50% 50%, rgba(255, 222, 160, .85), rgba(215, 38, 61, .2) 45%, rgba(247, 243, 241, 0) 72%); }
+.morph-shell { position: fixed; z-index: 2; border-radius: 30px; background: var(--glass); border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); box-shadow: var(--shadow-lg); pointer-events: none; }
+
+.view { position: fixed; inset: 0; z-index: 3; overflow-x: hidden; overflow-y: auto; visibility: hidden; overscroll-behavior: contain; }
+.view.is-active { visibility: visible; }
+
+.glass { background: var(--glass); border: 1px solid var(--border); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--shadow); }
+.spot { position: relative; isolation: isolate; --mx: 50%; --my: 50%; }
+.spot::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s var(--ease);
+  background: radial-gradient(280px circle at var(--mx) var(--my), var(--spot), transparent 70%); }
+.spot:hover::before { opacity: 1; }
+.logo { width: 30px; height: 30px; border-radius: 9px; flex: none; display: grid; place-items: center; background: linear-gradient(180deg, #a51d22, #5e0b0e); box-shadow: 0 4px 12px -2px rgba(0, 0, 0, .35); }
+.logo.lg { width: 48px; height: 48px; border-radius: 14px; }
+.dot { position: relative; width: 7px; height: 7px; flex: none; }
+.dot img { position: absolute; left: -4px; top: -4px; width: 15px; height: 15px; }
+.dot.pulse::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0; animation: ring 2.6s var(--ease) infinite; }
+.dot.green { color: rgba(30, 160, 80, .55); }
+.dot.maroon { color: rgba(140, 21, 21, .45); }
+@keyframes ring { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes blink { 50% { opacity: .35; } }
+.text-link { color: var(--accent); font-weight: 500; letter-spacing: -.01em; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease); padding-bottom: 1px; }
+.text-link:hover { background-size: 100% 1px; }
+.text-link.strong { font-weight: 600; }
+.toggle { width: 38px; height: 38px; flex: none; border-radius: 50%; border: 1px solid var(--border); background: var(--glass); display: grid; place-items: center; transition: transform .25s var(--ease), border-color .25s; }
+.toggle:hover { transform: rotate(18deg) scale(1.01); border-color: var(--border-strong); }
+.toggle:active { transform: rotate(18deg) scale(.99); }
+.btn { position: relative; overflow: hidden; isolation: isolate; height: 50px; border: 0; border-radius: 14px; padding: 0 22px; background: var(--ink); color: #fff;
+  font-size: 15px; font-weight: 600; letter-spacing: -.01em; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: var(--shadow-btn);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .25s; }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: translateX(-110%); transition: transform .75s var(--ease);
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .22) 46%, transparent 62%); }
+.btn:hover { transform: scale(1.01); box-shadow: var(--shadow-btn-hover); }
+.btn:hover::before { transform: translateX(110%); }
+.btn:active { transform: scale(.99); }
+.btn.block { width: 100%; }
+.btn.sm { height: 38px; border-radius: 11px; padding: 0 16px; font-size: 14px; }
+.btn-label { display: inline-flex; align-items: center; gap: 8px; transition: opacity .2s, transform .3s var(--ease); }
+.btn-state { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity .2s; }
+.btn .spinner { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff; animation: spin .7s linear infinite; }
+.btn .done { width: 22px; height: 22px; display: none; }
+.btn .done path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; }
+.btn.is-loading .btn-label, .btn.is-done .btn-label { opacity: 0; transform: translateY(6px); }
+.btn.is-loading .btn-state, .btn.is-done .btn-state { opacity: 1; }
+.btn.is-done .spinner { display: none; }
+.btn.is-done .done { display: block; }
+.btn.is-done .done path { animation: draw .45s var(--ease) forwards; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.topnav { position: fixed; top: 0; left: 0; right: 0; z-index: 5; height: calc(64px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 48px 0;
+  display: flex; align-items: center; justify-content: space-between; background: var(--nav-glass); border-bottom: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.nav-left, .nav-right { display: flex; align-items: center; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; border-radius: 10px; }
+.brand-name { font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+.vr { width: 1px; height: 18px; background: var(--border); flex: none; }
+.tagline { font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.swap { display: inline-grid; font-size: 14px; overflow: hidden; }
+.swap > span { grid-area: 1 / 1; transition: transform .45s var(--ease), opacity .3s; }
+.swap > span:last-child { transform: translateY(110%); opacity: 0; }
+.swap[data-state="signup"] > span:first-child { transform: translateY(-110%); opacity: 0; }
+.swap[data-state="signup"] > span:last-child { transform: none; opacity: 1; }
+
+.stage { min-height: 100%; max-width: 1440px; margin: 0 auto; display: grid; align-items: center; padding: calc(64px + 48px + env(safe-area-inset-top, 0px)) 80px 56px; }
+.stage-login { grid-template-columns: minmax(0, 1fr) 480px; column-gap: 88px; }
+.stage-signup { grid-template-columns: minmax(0, 500px) 600px; justify-content: space-between; column-gap: 72px; padding-left: 100px; padding-right: 100px; }
+.hero { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; min-width: 0; }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--muted);
+  background: var(--glass); border: 1px solid var(--border); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); white-space: nowrap; }
+.display { font-weight: 700; font-size: clamp(46px, 6.667vw, 96px); line-height: 1.02; letter-spacing: -.045em; }
+.display.sm { font-size: clamp(40px, 5vw, 72px); line-height: 1.04; letter-spacing: -.042em; }
+.display .line { display: block; white-space: nowrap; }
+.grad { width: fit-content; position: relative; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(90deg, #8c1515 0%, #d7263d 55%, #e3a008 100%); }
+.display.sm .grad { background-image: linear-gradient(90deg, #8c1515 0%, #d7263d 60%, #e3a008 100%); }
+body[data-mode="dark"] .grad { background-image: linear-gradient(90deg, #e2464c 0%, #ff6b6b 50%, #ffc23d 100%); }
+.lead { font-size: 21px; line-height: 1.4; letter-spacing: -.015em; color: var(--muted); max-width: 540px; }
+.lead.sm { font-size: 19px; line-height: 1.45; letter-spacing: -.012em; max-width: 500px; }
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 228px)); gap: 14px; padding-top: 18px; }
+.feature { padding: 20px; border-radius: 22px; display: flex; flex-direction: column; gap: 18px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.feature h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.feature p { margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.tile { width: 42px; height: 42px; border-radius: 12px; flex: none; display: grid; place-items: center; background: linear-gradient(90deg, var(--t1), var(--t2)); box-shadow: 0 6px 14px -4px var(--ts); }
+.tile.sm { width: 38px; height: 38px; border-radius: 11px; }
+.t-maroon { --t1: #b4433f; --t2: #8c1515; --ts: rgba(140, 21, 21, .45); }
+.t-gold { --t1: #efc24d; --t2: #e3a008; --ts: rgba(227, 160, 8, .45); }
+.t-orange { --t1: #f0935a; --t2: #e8661c; --ts: rgba(232, 102, 28, .45); }
+.t-rose { --t1: #e3606f; --t2: #d7263d; --ts: rgba(215, 38, 61, .45); }
+.steps { display: flex; flex-direction: column; gap: 18px; padding-top: 10px; }
+.step { display: flex; gap: 14px; align-items: flex-start; }
+.step-num { width: 28px; height: 28px; border-radius: 14px; flex: none; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; }
+.step h3 { margin: 3px 0 2px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.step p { font-size: 14px; line-height: 1.4; letter-spacing: -.01em; color: var(--muted); max-width: 400px; }
+
+.card { position: relative; border-radius: 30px; padding: 44px; background: var(--glass); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); transition: background-color .3s, border-color .3s; }
+.card.is-ghost { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
+.card.is-ghost::before { display: none; }
+.card-login { width: 480px; }
+.card-signup { width: 600px; }
+.card-inner { display: flex; flex-direction: column; gap: 30px; }
+.card-signup .card-inner { gap: 24px; }
+.card-head { display: flex; align-items: center; gap: 14px; }
+.card-title { font-size: 28px; font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
+.card-sub { margin-top: 2px; font-size: 15px; letter-spacing: -.01em; color: var(--muted); }
+.card-signup .card-sub { margin-top: 6px; }
+.form { display: flex; flex-direction: column; gap: 18px; }
+.form.dense { gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.label-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 500; color: var(--muted); }
+.label-row label { transition: color .2s; }
+.field:focus-within .label-row label { color: var(--accent); }
+.input { position: relative; height: 50px; border-radius: 14px; border: 1px solid var(--border); background: var(--field); display: flex; align-items: center; gap: 10px; padding: 0 16px;
+  transition: border-color .2s, box-shadow .25s var(--ease), background-color .2s; }
+.input:hover { border-color: var(--border-strong); }
+.input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring); }
+.input.is-invalid { border-color: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+.input input, .input select { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font-size: 16px; letter-spacing: -.01em; color: var(--text); padding: 0; }
+.input select { appearance: none; -webkit-appearance: none; padding-right: 28px; cursor: pointer; text-overflow: ellipsis; }
+.input select option { color: #221616; background: #fff; }
+.input input::placeholder { color: var(--faint); opacity: 1; }
+.input .ico { width: 18px; height: 18px; flex: none; pointer-events: none; }
+.input .ico.end { position: absolute; right: 16px; top: 15px; }
+.input .state { opacity: 0; transform: scale(.4); transition: opacity .2s, transform .45s var(--ease); }
+.input.is-valid .state { opacity: 1; transform: none; }
+.reveal { border: 0; background: none; margin-right: -8px; padding: 6px 8px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); transition: color .2s, background-color .2s; }
+.reveal:hover { color: var(--accent); background: var(--accent-soft); }
+.hint { font-size: 12px; color: var(--faint); transition: color .25s; }
+.hint.ok { color: var(--green); }
+.hint.bad { color: var(--red); }
+.err { font-size: 12px; font-weight: 500; color: var(--red); }
+.err:empty { display: none; }
+.form-alert { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; font-size: 13px; line-height: 1.45;
+  background: color-mix(in srgb, var(--red) 8%, transparent); border: 1px solid color-mix(in srgb, var(--red) 30%, transparent); }
+.form-alert[hidden] { display: none; }
+.form-alert svg { flex: none; width: 20px; height: 20px; margin-top: 1px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.form-alert b { display: block; font-size: 14px; letter-spacing: -.01em; color: var(--red); }
+.form-alert p { margin: 2px 0 0; color: var(--muted); }
+.form-alert .num { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); }
+.demo-note { margin: -6px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
+.cam :focus-visible { outline-color: #fff; }
+@media (pointer: coarse) { .chip, .seg button, .btn, .nav-item, .reveal { min-height: 44px; } .cam-btn { min-width: 44px; min-height: 44px; } }
+.offline { position: fixed; z-index: 90; top: 78px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 99px;
+  font-size: 13px; font-weight: 600; color: var(--bg); background: var(--text); box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .45); }
+.offline[hidden] { display: none; }
+.dev-switch { display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: var(--glass); border: 1px solid var(--border); }
+.dev-switch button { height: 30px; padding: 0 12px; border: 0; border-radius: 99px; background: none; font-size: 12.5px; font-weight: 600; color: var(--muted); transition: background-color .2s, color .2s; }
+.dev-switch button:hover { color: var(--text); }
+.dev-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.dev-stage { position: fixed; z-index: 150; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 24px 24px; overflow: auto; background: var(--bg); }
+.dev-stage[hidden] { display: none; }
+.dev-head { display: flex; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.dev-frame { position: relative; flex: none; }
+.dev-device { position: absolute; left: 0; top: 0; transform-origin: 0 0; border: 10px solid #1d1717; overflow: hidden; background: var(--bg); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .55); }
+.dev-device iframe { display: block; border: 0; }
+@media (max-width: 860px) { .dev-switch.in-bar { display: none; } } /* real tablets and phones (and the preview frame itself) need no switcher */
+.check { position: relative; display: flex; align-items: center; gap: 10px; width: fit-content; font-size: 14px; letter-spacing: -.01em; color: var(--muted); cursor: pointer; user-select: none; }
+.check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.box { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; background: var(--accent-fill); border: 1.5px solid var(--accent-fill); transition: background-color .2s, border-color .2s, transform .25s var(--ease); }
+.box img { transition: transform .35s var(--ease), opacity .2s; }
+.check input:not(:checked) + .box { background: transparent; border-color: var(--faint); }
+.check input:not(:checked) + .box img { opacity: 0; transform: scale(.3); }
+.check input:focus-visible + .box { outline: 2px solid var(--accent); outline-offset: 2px; }
+.check:active .box { transform: scale(.92); }
+.card-foot { text-align: center; font-size: 14px; letter-spacing: -.01em; color: var(--muted); }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.strength { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.strength i { position: relative; height: 4px; border-radius: 2px; background: var(--neutral-soft); overflow: hidden; }
+.strength i::after { content: ""; position: absolute; inset: 0; border-radius: 2px; background: var(--seg, var(--green)); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease), background-color .3s; }
+.strength i.on::after { transform: none; }
+.strength i:nth-child(2)::after { transition-delay: .05s; }
+.strength i:nth-child(3)::after { transition-delay: .1s; }
+.strength i:nth-child(4)::after { transition-delay: .15s; }
+.note { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft); font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.note img { flex: none; }
+.success { position: absolute; inset: 44px; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; }
+.success[hidden] { display: none; }
+.success .card-sub { max-width: 380px; line-height: 1.45; }
+.success .btn { margin-top: 14px; width: min(320px, 100%); }
+.success-mark { width: 76px; height: 76px; margin-bottom: 8px; }
+.success-mark circle { fill: var(--green-soft); stroke: none; transform-origin: center; animation: pop .7s var(--ease) both; }
+.success-mark path { fill: none; stroke: var(--green); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .6s var(--ease) .25s forwards; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+
+.dash { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 100%; }
+.sidebar { position: sticky; top: 0; height: 100vh; height: 100dvh; padding: 20px 14px; display: flex; flex-direction: column; gap: 2px; z-index: 4;
+  background: var(--side-glass); border-right: 1px solid var(--border); -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); }
+.side-brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px; width: fit-content; }
+.side-portal { padding: 2px 10px 20px 50px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.nav { position: relative; display: flex; flex-direction: column; gap: 2px; }
+.nav-hover { position: absolute; left: 0; top: 0; width: 100%; height: 42px; border-radius: 12px; background: var(--accent-soft); opacity: 0; pointer-events: none; z-index: 0; transition: opacity .2s; }
+.nav-hover.show { opacity: 1; }
+.nav-item { position: relative; z-index: 1; width: 100%; height: 42px; border: 0; border-radius: 12px; background: none; display: flex; align-items: center; gap: 12px; padding: 0 12px;
+  font-size: 14.5px; font-weight: 500; letter-spacing: -.01em; color: var(--muted); text-align: left; transition: color .2s; }
+.nav-item:hover { color: var(--text); }
+.nav-item.is-active { background: var(--ink); color: #fff; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .4); }
+.nav-item span { white-space: nowrap; }
+.nav-item .nav-s, .top-logo { display: none; }
+.pill { margin-left: auto; padding: 2px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; line-height: normal; }
+.pill-gold { background: var(--gold); color: var(--on-gold); }
+.pill-live { position: relative; isolation: isolate; background: var(--red); color: #fff; font-size: 9.5px; }
+.pill-live::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--red); animation: livepulse 2.4s ease-out infinite; }
+@keyframes livepulse { 0% { transform: scale(1); opacity: .35; } 60%, 100% { transform: scale(1.35, 1.7); opacity: 0; } }
+.side-label { padding: 18px 12px 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.support { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; }
+.support-ico { width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; place-items: center; background: var(--green-soft); }
+.support b { display: block; font-size: 13px; font-weight: 600; }
+.support small { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.dash-main { min-width: 0; }
+.topbar { position: sticky; top: 0; z-index: 3; height: calc(68px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 40px 0; display: flex; align-items: center; justify-content: space-between;
+  background: var(--top-glass); border-bottom: 1px solid var(--border); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.ctx { display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+.ctx-pill { padding: 5px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600; letter-spacing: 0; color: var(--muted); background: var(--glass); border: 1px solid var(--border); white-space: nowrap; }
+.me { position: relative; display: flex; align-items: center; gap: 12px; }
+.who { text-align: right; line-height: normal; }
+.who b { display: block; font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+.who small { font-size: 12px; color: var(--muted); }
+.avatar { width: 40px; height: 40px; border-radius: 20px; padding: 2px; border: 0; flex: none; background: linear-gradient(90deg, #8c1515, #d7263d 50%, #e3a008); transition: transform .25s var(--ease), box-shadow .3s; }
+.avatar span { width: 36px; height: 36px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(180deg, #6e1013, #2a0a0b); color: #fff; font-size: 14px; font-weight: 700; }
+.avatar:hover { transform: scale(1.01); box-shadow: 0 0 0 4px var(--accent-soft); }
+.avatar:active { transform: scale(.99); }
+.menu { position: absolute; right: 0; top: calc(100% + 10px); min-width: 210px; padding: 6px; border-radius: 14px; background: var(--glass-strong); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transform-origin: top right; opacity: 0; transform: translateY(-6px) scale(.97); visibility: hidden;
+  transition: opacity .2s, transform .3s var(--ease), visibility 0s .3s; }
+.menu.open { opacity: 1; transform: none; visibility: visible; transition: opacity .2s, transform .3s var(--ease), visibility 0s; }
+.menu button { width: 100%; height: 40px; border: 0; background: none; border-radius: 10px; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 14px; font-weight: 500; color: var(--text); text-align: left; transition: background-color .2s; }
+.menu button:hover { background: var(--accent-soft); }
+.overview { display: flex; flex-direction: column; gap: 32px; padding: 38px 40px 64px; max-width: 1160px; }
+.greeting .date { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.greeting h1 { margin-top: 6px; font-size: clamp(34px, 3.6vw, 52px); font-weight: 700; line-height: 1.06; letter-spacing: -.04em; }
+.greeting p { margin-top: 6px; font-size: 17px; letter-spacing: -.01em; color: var(--muted); }
+.greeting h1:focus { outline: none; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kpi { position: relative; height: 186px; padding: 22px; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; align-items: stretch; text-align: left;
+  border: 1px solid var(--border); background: var(--glass); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.kpi:hover { transform: scale(1.01); box-shadow: 0 22px 50px -18px rgba(0, 0, 0, .2), 0 1px 2px rgba(0, 0, 0, .04); }
+.kpi:active { transform: scale(.99); }
+.kpi .glow { position: absolute; right: -89px; top: -91px; width: 220px; height: 220px; z-index: -1; pointer-events: none; transition: transform .7s var(--ease), opacity .3s; transform: translate(var(--gx, 0px), var(--gy, 0px)); }
+.kpi:hover .glow { transform: translate(var(--gx, 0px), var(--gy, 0px)) scale(1.12); }
+.kpi-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.chip-arrow { width: 28px; height: 28px; border-radius: 14px; border: 1px solid var(--border); display: grid; place-items: center; transition: background-color .3s, border-color .3s, transform .45s var(--ease); }
+.chip-arrow img { transition: filter .3s; }
+.kpi:hover .chip-arrow { background: var(--ink); border-color: var(--ink); transform: rotate(-45deg); }
+.kpi:hover .chip-arrow img { filter: brightness(0) invert(1); }
+.kpi-value { margin-top: auto; display: flex; align-items: flex-end; gap: 5px; }
+.kpi-value b { font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.kpi-value span { padding-bottom: 5px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--muted); }
+.kpi-value.open { align-items: center; gap: 10px; }
+.kpi-value.open b { font-size: 36px; letter-spacing: -.035em; line-height: normal; }
+.kpi-label { padding-top: 8px; display: flex; flex-direction: column; gap: 1px; }
+.kpi-label strong { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.kpi-label small { font-size: 13px; color: var(--muted); }
+.row-main { display: grid; grid-template-columns: minmax(0, 640fr) minmax(0, 424fr); gap: 16px; align-items: stretch; }
+.panel { padding: 26px; border-radius: 22px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.panel-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -.025em; }
+.panel-link { border: 0; background-color: transparent; padding: 0 0 1px; font-size: 14px; white-space: nowrap; }
+.classes { display: flex; flex-direction: column; gap: 10px; }
+.class { display: flex; align-items: center; gap: 16px; padding: 16px 18px 16px 14px; border-radius: 16px; background: var(--row-bg); border: 1px solid var(--border);
+  transition: background-color .25s, box-shadow .3s var(--ease), border-color .25s; }
+.class:hover { background: var(--row-hover); box-shadow: var(--shadow); }
+.class.now { border-color: var(--green); box-shadow: 0 0 0 4px var(--green-ring); }
+.class .bar { width: 6px; height: 48px; border-radius: 3px; flex: none; }
+.class-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.class-info strong { font-size: 16px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.class-info small { font-size: 13.5px; color: var(--muted); }
+.progress { margin-top: 8px; width: 180px; max-width: 100%; height: 4px; border-radius: 4px; background: var(--neutral-soft); overflow: hidden; }
+.progress i { display: block; height: 100%; border-radius: 4px; background: var(--green); transform-origin: left; transform: scaleX(.6); }
+.class-when { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+.class-when time { font-size: 14px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.s-done { background: var(--neutral-soft); color: var(--muted); }
+.s-now { background: var(--green-soft); color: var(--green); }
+.s-now img { animation: blink 1.4s ease-in-out infinite; }
+.s-next { background: var(--amber-soft); color: var(--amber); }
+.panel .btn.sm { align-self: flex-start; }
+.cam { position: relative; width: 100%; aspect-ratio: 372 / 209; border-radius: 16px; overflow: hidden; isolation: isolate; background: linear-gradient(180deg, #3a3631, #0e0d0c); color: #fff; }
+.cam .grain { position: absolute; inset: -60%; z-index: 0; pointer-events: none; opacity: .55; mix-blend-mode: overlay; animation: grain .8s steps(5) infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); }
+.cam .scan { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px); }
+.cam .roll { position: absolute; left: 0; right: 0; top: -30%; height: 30%; z-index: 0; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .045), transparent); animation: roll 7s linear infinite; }
+@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-6%, 4%); } 40% { transform: translate(5%, -6%); } 60% { transform: translate(-4%, -3%); } 80% { transform: translate(6%, 5%); } 100% { transform: translate(0, 0); } }
+@keyframes roll { to { transform: translateY(440%); } }
+.cam.is-paused .grain, .cam.is-paused .roll, .cam:not(.is-onscreen) .grain, .cam:not(.is-onscreen) .roll { animation-play-state: paused; }
+.cam.is-paused .live { background: rgba(255, 255, 255, .22); }
+.cam.is-paused .live img { animation: none; }
+.cam .live { position: absolute; left: 12px; top: 12px; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 3px 9px 3px 8px; border-radius: 6px; background: var(--live); font-size: 11px; font-weight: 700; letter-spacing: .06em; transition: background-color .3s; }
+.cam .live img { animation: blink 1.4s ease-in-out infinite; }
+.cam .cam-time { position: absolute; right: 12px; top: 12px; z-index: 2; padding: 3px 8px; border-radius: 6px; background: rgba(0, 0, 0, .4); font-size: 11.5px; font-weight: 500; color: rgba(255, 255, 255, .75); }
+.cam .paused { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%) scale(.9); opacity: 0; padding: 6px 12px; border-radius: 99px; background: rgba(0, 0, 0, .45);
+  font-size: 12px; font-weight: 600; letter-spacing: .02em; transition: opacity .25s, transform .35s var(--ease); }
+.cam.is-paused .paused { opacity: 1; transform: translate(-50%, -50%); }
+.cam-controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 40px; padding: 0 14px; display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .65)); font-size: 12px; font-weight: 500; color: rgba(255, 255, 255, .85); }
+.cam-controls span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cam-btn { width: 28px; height: 28px; margin: -6px; border: 0; border-radius: 8px; background: none; display: grid; place-items: center; flex: none; transition: background-color .2s, transform .25s var(--ease); }
+.cam-btn:hover { background: rgba(255, 255, 255, .14); transform: scale(1.06); }
+.cam-btn:active { transform: scale(.94); }
+.cam-btn .play { display: none; width: 16px; height: 16px; }
+.cam.is-paused .cam-btn .pause-ico { display: none; }
+.cam.is-paused .cam-btn .play { display: block; }
+.cam-note { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.ann-head { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 14px; }
+.ann-head h2 { font-size: 21px; font-weight: 600; letter-spacing: -.025em; }
+.ann-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ann { padding: 16px 18px; border-radius: 18px; display: flex; flex-direction: column; gap: 8px; text-align: left; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.ann:hover { transform: scale(1.01); box-shadow: 0 22px 50px -18px rgba(0, 0, 0, .2), 0 1px 2px rgba(0, 0, 0, .04); }
+.ann:active { transform: scale(.99); }
+.ann-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tag { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.tag-red { background: var(--red-soft); color: var(--red); }
+.tag-amber { background: var(--amber-soft); color: var(--amber); }
+.tag-maroon { background: var(--accent-soft); color: var(--accent); }
+.ann-date { font-size: 12px; font-weight: 500; color: var(--faint); white-space: nowrap; }
+.ann strong { font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+.flash { animation: flash 1.6s var(--ease); }
+@keyframes flash { 0% { box-shadow: 0 0 0 0 rgba(140, 21, 21, 0); } 25% { box-shadow: 0 0 0 6px rgba(140, 21, 21, .22); } 100% { box-shadow: 0 0 0 14px rgba(140, 21, 21, 0); } }
+button.kpi, button.ann { font: inherit; color: inherit; }
+
+.toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); z-index: 40; max-width: calc(100vw - 32px); display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; border-radius: 14px; background: var(--glass-strong); border: 1px solid var(--border); box-shadow: var(--shadow-lg); font-size: 14px; letter-spacing: -.01em;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .3s var(--ease), transform .45s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+.modal { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; }
+.modal[hidden] { display: none; }
+.modal-scrim { position: absolute; inset: 0; background: var(--scrim); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.modal-stage { position: relative; width: min(960px, 100%); }
+.modal-stage .cam { transform-origin: 0 0; border-radius: 18px; box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .6); }
+.modal-close { position: absolute; right: 0; top: -54px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: rgba(0, 0, 0, .35); color: #fff;
+  display: grid; place-items: center; transition: transform .25s var(--ease), background-color .2s; }
+.modal-close:hover { transform: scale(1.04); background: rgba(0, 0, 0, .5); }
+.modal-close svg { width: 18px; height: 18px; }
+
+@media (max-width: 1240px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row-main { grid-template-columns: minmax(0, 1fr); }
+  .ann-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cam-panel .cam { max-width: 640px; }
+}
+@media (max-width: 1180px) {
+  .stage-login, .stage-signup { grid-template-columns: minmax(0, 1fr); row-gap: 44px; justify-items: center; padding: calc(64px + 40px + env(safe-area-inset-top, 0px)) 32px 48px; }
+  .hero, .intro { width: min(640px, 100%); }
+  .card-login { width: min(480px, 100%); }
+  .card-signup { width: min(600px, 100%); }
+  .features { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+}
+@media (max-width: 860px) {
+  .dash { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; height: auto; z-index: 6; flex-direction: row; justify-content: center; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    border-right: 0; border-top: 1px solid var(--border); }
+  .side-brand, .side-portal, .side-label, .support, .nav-item .pill, .nav-group[data-role="student"] .nav-item.acct, .nav-hover { display: none; }
+  .nav { flex-direction: row; width: 100%; justify-content: space-around; }
+  /* bottom tab bar (Figma tablet/mobile): icon in a pill, short label under it; the long label stays for screen readers */
+  .nav-item { flex: 1 1 0; flex-direction: column; justify-content: flex-start; gap: 8px; width: auto; height: auto; min-height: 58px; padding: 10px 2px 6px; border-radius: 14px; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+  .nav-item > span:not(.nav-s) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nav-item .nav-s { display: block; }
+  .nav-item::before { content: ""; position: absolute; z-index: -1; top: 4px; left: 50%; width: 56px; height: 30px; margin-left: -28px; border-radius: 99px; background: var(--ink); opacity: 0; transform: scale(.6); transition: opacity .25s, transform .4s var(--ease); }
+  .nav-item.is-active { background: none; box-shadow: none; color: var(--accent); }
+  .nav-item.is-active::before { opacity: 1; transform: none; }
+  .nav-item.is-active .nav-ico { color: #fff; }
+  .topbar { padding: env(safe-area-inset-top, 0px) 32px 0; gap: 12px; }
+  .top-logo { display: grid; }
+  .ctx { display: grid; gap: 2px; min-width: 0; margin-right: auto; line-height: 1.2; }
+  .ctx-pill { padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+  .ctx-sep, .who { display: none; }
+  .overview, .dash-main .page { padding: 24px 32px calc(112px + env(safe-area-inset-bottom, 0px)); gap: 24px; }
+  .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 720px) {
+  .topnav { padding: env(safe-area-inset-top, 0px) 16px 0; }
+  .tagline, .topnav .vr { display: none; }
+  .stage-login, .stage-signup { padding: calc(64px + 24px + env(safe-area-inset-top, 0px)) 16px 32px; row-gap: 32px; }
+  .hero-copy, .hero { gap: 20px; }
+  .lead { font-size: 18px; }
+  .lead.sm { font-size: 17px; }
+  .features { grid-template-columns: minmax(0, 1fr); }
+  .stage-login .hero { display: contents; }
+  .stage-login .hero-copy, .stage-login .features { width: 100%; }
+  .stage-login .card-login { order: 1; }
+  .stage-login .features { order: 2; padding-top: 0; gap: 12px; }
+  .feature { flex-direction: row; align-items: center; gap: 14px; padding: 16px; }
+  .card { padding: 28px 20px; border-radius: 24px; }
+  .success { inset: 28px 20px; }
+  .row-2 { grid-template-columns: minmax(0, 1fr); }
+  .card-title { font-size: 24px; }
+}
+@media (max-width: 560px) {
+  .ann-grid { grid-template-columns: minmax(0, 1fr); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .kpi { height: auto; min-height: 164px; padding: 16px; }
+  .kpi-value b { font-size: 32px; }
+  .kpi-value.open b { font-size: 28px; }
+  .overview, .dash-main .page { padding-left: 16px; padding-right: 16px; }
+  .topbar { padding: env(safe-area-inset-top, 0px) 16px 0; }
+  .stage-signup .intro { display: none; }
+  .class { flex-wrap: wrap; }
+  .class-when { flex-direction: row; align-items: center; width: 100%; padding-left: 22px; justify-content: space-between; }
+  .display .line { white-space: normal; }
+}
+@media (pointer: coarse) {
+  .toggle, .avatar { width: 44px; height: 44px; }
+  .avatar span { width: 40px; height: 40px; border-radius: 20px; }
+  .nav-item { height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #aurora img, .dot.pulse::after, .pill-live::after, .s-now img, .cam .grain, .cam .roll, .cam .live img { animation: none; }
+  .btn:hover, .btn:active, .kpi:hover, .kpi:active, .ann:hover, .ann:active, .toggle:hover, .toggle:active, .avatar:hover, .avatar:active,
+  .cam-btn:hover, .cam-btn:active, .modal-close:hover, .check:active .box, .kpi:hover .chip-arrow { transform: none; }
+  .kpi .glow, .kpi:hover .glow { transform: none; transition: none; }
+  .btn::before { display: none; }
+  .btn .spinner { animation-duration: 1.4s; }
+  .btn.is-done .done path, .success-mark path { animation: none; stroke-dashoffset: 0; }
+  .success-mark circle { animation: none; }
+  .swap > span, .menu, .toast, .strength i::after, .input .state { transition-property: opacity, background-color, color; }
+}
+</style>
+<style>
+/* Shared page parts for every route inside the app shell (see CONTRACT.md) */
+.page { display: flex; flex-direction: column; gap: 28px; padding: 38px 40px 64px; max-width: 1160px; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.page-head h1 { margin-top: 6px; font-size: clamp(34px, 3.6vw, 52px); font-weight: 700; line-height: 1.06; letter-spacing: -.04em; }
+.page-head h1:focus { outline: none; }
+.page-head .sub { margin-top: 6px; font-size: 17px; letter-spacing: -.01em; color: var(--muted); }
+.page-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+.rail { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.chip-stat { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--glass); border: 1px solid var(--border); white-space: nowrap; }
+.btn.ghost { background: var(--glass); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+.btn.ghost:hover { box-shadow: var(--shadow); }
+.btn.gold { background: var(--gold); color: var(--on-gold); }
+.seg { position: relative; display: inline-flex; padding: 4px; gap: 2px; border-radius: 12px; background: var(--neutral-soft); }
+.seg-pill { position: absolute; left: 0; top: 4px; height: calc(100% - 8px); border-radius: 9px; background: var(--glass-strong); box-shadow: 0 2px 8px -2px rgba(0, 0, 0, .18); pointer-events: none; }
+.seg button { position: relative; z-index: 1; height: 34px; padding: 0 16px; border: 0; border-radius: 9px; background: none; font-size: 14px; font-weight: 600; color: var(--muted); transition: color .2s; }
+.seg button:hover, .seg button[aria-selected="true"] { color: var(--text); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { height: 34px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--border); background: var(--glass); font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap;
+  transition: background-color .25s, color .25s, border-color .25s, transform .25s var(--ease); }
+.chip:hover { color: var(--text); border-color: var(--border-strong); }
+.chip:active { transform: scale(.97); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.switch { position: relative; width: 44px; height: 26px; flex: none; border: 0; border-radius: 13px; background: var(--neutral-soft); box-shadow: inset 0 0 0 1px var(--border-strong); transition: background-color .25s var(--ease), box-shadow .25s; }
+.switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); transition: transform .25s var(--ease); }
+.switch[aria-checked="true"] { background: var(--green); box-shadow: none; }
+.switch[aria-checked="true"]::after { transform: translateX(18px); }
+.empty { display: grid; place-items: center; gap: 6px; padding: 28px 16px; border-radius: 16px; border: 1px dashed var(--border-strong); text-align: center; color: var(--muted); font-size: 14px; }
+.empty strong { color: var(--text); font-size: 15px; }
+.nav-group { display: contents; }
+body:not([data-role="admin"]) .nav-group[data-role="admin"], body[data-role="admin"] .nav-group[data-role="student"] { display: none; }
+.nav-item.is-active img { filter: brightness(0) invert(1); }
+.nav-ico { flex: none; }
+@media (prefers-reduced-motion: reduce) { .chip:active { transform: none; } .switch, .switch::after { transition: none; } }
+</style>
+<script>try{if(localStorage.getItem("campushub-mode")==="dark")document.body.dataset.mode="dark"}catch(e){}</script>
+<div id="aurora" aria-hidden="true">
+  <div class="set" data-set="login">
+    <img src="assets/login-aurora-1.svg" width="1100" height="1100" alt="" style="--x:-380;--y:-500;--s:1100">
+    <img src="assets/login-aurora-2.svg" width="980" height="980" alt="" style="--x:800;--y:-100;--s:980">
+    <img src="assets/login-aurora-3.svg" width="900" height="900" alt="" style="--x:220;--y:540;--s:900">
+  </div>
+  <div class="set" data-set="signup">
+    <img src="assets/signup-aurora-1.svg" width="1020" height="1020" alt="" style="--x:-420;--y:-360;--s:1020">
+    <img src="assets/signup-aurora-2.svg" width="940" height="940" alt="" style="--x:840;--y:-320;--s:940">
+    <img src="assets/signup-aurora-3.svg" width="880" height="880" alt="" style="--x:40;--y:600;--s:880">
+  </div>
+  <div class="set" data-set="dashboard">
+    <img src="assets/dash-aurora-1.svg" width="1020" height="1020" alt="" style="--x:40;--y:-460;--s:1020">
+    <img src="assets/dash-aurora-2.svg" width="940" height="940" alt="" style="--x:840;--y:40;--s:940">
+    <img src="assets/dash-aurora-3.svg" width="880" height="880" alt="" style="--x:340;--y:600;--s:880">
+  </div>
+</div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="bloom" aria-hidden="true"></div>
+<div id="veil" aria-hidden="true"></div>
+
+<header id="authNav" class="topnav">
+  <div class="nav-left">
+    <a class="brand" href="#login" aria-label="CampusHub, sign in">
+      <span class="logo"><img src="assets/logo-cap-17.svg" width="17" height="17" alt=""></span>
+      <span class="brand-name">CampusHub</span>
+    </a>
+    <span class="vr" aria-hidden="true"></span>
+    <span class="tagline">Unified Academic Gateway</span>
+  </div>
+  <div class="nav-right">
+    <a id="navSwap" class="text-link swap" href="#signup" data-state="login"><span>Activate account</span><span>Sign in</span></a>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><img class="ico-mono" src="assets/theme-toggle.svg" width="18" height="18" alt=""></button>
+  </div>
+</header>
+
+<main id="view-login" class="view" data-view="login" aria-label="Sign in">
+  <div class="stage stage-login">
+    <section class="hero">
+      <div class="hero-copy" data-hero>
+        <span class="eyebrow"><span class="dot green pulse"><img src="assets/dot-green.svg" width="15" height="15" alt=""></span>1st Semester 2026 is live</span>
+        <h1 class="display"><span class="line">One campus,</span> <span class="line grad" data-text="unified.">unified.</span></h1>
+        <p class="lead">Your schedule, campus map, cafeteria and announcements in one place. Sign in once and see everything.</p>
+      </div>
+      <div class="features" data-group>
+        <article class="feature glass spot">
+          <span class="tile t-maroon"><img src="assets/tile-calendar.svg" width="22" height="22" alt=""></span>
+          <div><h3>Class Timetable</h3><p>Live sync with your academic schedule and calendar.</p></div>
+        </article>
+        <article class="feature glass spot">
+          <span class="tile t-gold"><img src="assets/tile-pin.svg" width="22" height="22" alt=""></span>
+          <div><h3>Maps &amp; Facilities</h3><p>Indoor navigation, rooms and school supplies.</p></div>
+        </article>
+        <article class="feature glass spot">
+          <span class="tile t-orange"><img src="assets/tile-utensils.svg" width="22" height="22" alt=""></span>
+          <div><h3>Cafeteria &amp; Alerts</h3><p>Daily menus and priority campus notices.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card card-login spot" aria-labelledby="loginTitle">
+      <div class="card-inner">
+        <div class="card-head">
+          <span class="logo lg"><img src="assets/logo-cap-27.svg" width="27" height="27" alt=""></span>
+          <div><h2 class="card-title" id="loginTitle">Welcome back</h2><p class="card-sub">Sign in with your school account</p></div>
+        </div>
+        <form class="form" id="loginForm" novalidate>
+          <div class="field">
+            <div class="label-row"><label for="loginUser">Username</label></div>
+            <div class="input"><input id="loginUser" name="username" autocomplete="username" placeholder="e.g. a.morgan" aria-describedby="loginUserErr"></div>
+            <p class="err" id="loginUserErr" role="alert"></p>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="loginPass">Password</label><a href="#forgot" class="text-link">Forgot password?</a></div>
+            <div class="input"><input id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" aria-describedby="loginPassErr"><button class="reveal" type="button" aria-controls="loginPass" aria-pressed="false">Show</button></div>
+            <p class="err" id="loginPassErr" role="alert"></p>
+          </div>
+          <label class="check"><input type="checkbox" checked><span class="box" aria-hidden="true"><img src="assets/checkbox-check.svg" width="14" height="14" alt=""></span>Remember this account</label>
+          <div class="form-alert" id="loginLock" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Account locked</b><p>Too many failed sign-in attempts. Try again in <span class="num" data-left>15:00</span>, or <a href="#forgot" class="text-link">reset your password</a>.</p></div></div>
+          <button class="btn block" type="submit">
+            <span class="btn-label">Sign in <img src="assets/arrow-right.svg" width="16" height="16" alt=""></span>
+            <span class="btn-state" aria-hidden="true"><span class="spinner"></span><svg class="done" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          </button>
+          <p class="demo-note">Prototype: any password with 8+ characters signs in.</p>
+        </form>
+        <p class="card-foot">First time here? <a href="#signup" class="text-link strong">Sign up &amp; activate account</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="view-signup" class="view" data-view="signup" aria-label="Sign up and activate your account">
+  <div class="stage stage-signup">
+    <section class="hero intro">
+      <div class="hero-copy" data-hero>
+        <span class="eyebrow"><span class="dot maroon pulse"><img src="assets/dot-maroon.svg" width="15" height="15" alt=""></span>New students</span>
+        <h1 class="display sm"><span class="line">Activate your</span> <span class="line grad" data-text="account.">account.</span></h1>
+        <p class="lead sm">Use your official student details. We check them against the Registrar so only enrolled students get access.</p>
+      </div>
+      <ol class="steps" data-steps style="list-style:none;margin:0;padding-left:0">
+        <li class="step"><span class="step-num">1</span><div><h3>Confirm you are enrolled</h3><p>Student ID, date of birth and university email are matched to your record.</p></div></li>
+        <li class="step"><span class="step-num">2</span><div><h3>Secure your account</h3><p>Choose a password. You can turn on two-factor authentication later.</p></div></li>
+        <li class="step"><span class="step-num">3</span><div><h3>Open your dashboard</h3><p>Your schedule, map, menu and announcements are ready right away.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="card card-signup spot" aria-labelledby="signupTitle">
+      <div class="card-inner" id="signupInner">
+        <div><h2 class="card-title" id="signupTitle">Create your CampusHub account</h2><p class="card-sub">Activate your account with your student details.</p></div>
+        <form class="form dense" id="signupForm" novalidate>
+          <div class="row-2">
+            <div class="field">
+              <div class="label-row"><label for="suId">Student ID</label></div>
+              <div class="input"><input id="suId" name="studentId" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="2024-10892" value="2024-10892" aria-describedby="suIdHint"></div>
+              <p class="hint" id="suIdHint" data-default="Found on your acceptance letter">Found on your acceptance letter</p>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="suDob">Date of birth</label></div>
+              <div class="input"><input id="suDob" name="dob" inputmode="numeric" autocomplete="bday" maxlength="14" placeholder="MM / DD / YYYY" value="09 / 14 / 2003" aria-describedby="suDobHint"><img class="ico ico-mono" src="assets/field-calendar.svg" width="18" height="18" alt=""></div>
+              <p class="hint" id="suDobHint" data-default="Must match Registrar records">Must match Registrar records</p>
+            </div>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="suEmail">University email</label></div>
+            <div class="input"><input id="suEmail" name="email" type="email" autocomplete="email" placeholder="a.morgan@campushub.university.edu" value="a.morgan@campushub.university.edu" aria-describedby="suEmailHint"><img class="ico state" src="assets/field-check.svg" width="18" height="18" alt=""></div>
+            <p class="hint" id="suEmailHint" data-default="Must use the @campushub.university.edu domain">Must use the @campushub.university.edu domain</p>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="suProgram">Program / Course</label></div>
+            <div class="input">
+              <select id="suProgram" name="program" aria-describedby="suProgramHint">
+                <option selected>BS Computer Engineering — Faculty of Engineering</option>
+                <option>BS Computer Science — College of Computer Studies</option>
+                <option>BS Information Technology — College of Computer Studies</option>
+                <option>BS Civil Engineering — Faculty of Engineering</option>
+                <option>BS Electrical Engineering — Faculty of Engineering</option>
+              </select>
+              <img class="ico end ico-mono" src="assets/field-chevron.svg" width="18" height="18" alt="">
+            </div>
+            <p class="hint" id="suProgramHint">Your schedule and calendar are tailored to this</p>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <div class="label-row"><label for="suPass">Password</label></div>
+              <div class="input"><input id="suPass" name="password" type="password" autocomplete="new-password" value="Campus#Hub26" placeholder="8+ characters" aria-describedby="suPassHint"><button class="reveal" type="button" aria-controls="suPass" aria-pressed="false">Show</button></div>
+              <div class="strength" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <p class="hint" id="suPassHint" aria-live="polite">Strong password</p>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="suConfirm">Confirm password</label></div>
+              <div class="input"><input id="suConfirm" name="confirm" type="password" autocomplete="new-password" value="Campus#Hub26" placeholder="Re-enter password" aria-describedby="suConfirmHint"><img class="ico state" src="assets/field-check.svg" width="18" height="18" alt=""></div>
+              <p class="hint" id="suConfirmHint" aria-live="polite">Passwords match</p>
+            </div>
+          </div>
+          <div class="note"><img src="assets/note-shield.svg" width="20" height="20" alt=""><p>Only enrolled students can activate. Your Student ID and date of birth are verified against official university records.</p></div>
+          <div class="form-alert" id="signupAlert" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>Not enrolled – contact the Registrar</b><p>We couldn't find <span class="num" data-id></span> on this term's enrollment list. Check the ID on your acceptance letter, or ask the Registrar's Office to confirm your enrollment.</p></div></div>
+          <button class="btn block" type="submit">
+            <span class="btn-label">Activate account</span>
+            <span class="btn-state" aria-hidden="true"><span class="spinner"></span><svg class="done" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          </button>
+        </form>
+        <p class="card-foot">Already have an account? <a href="#login" class="text-link strong">Log in</a></p>
+      </div>
+      <div class="success" id="signupSuccess" hidden>
+        <svg class="success-mark" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26"/><path d="M16 27l7 7 14-15"/></svg>
+        <h2 class="card-title" tabindex="-1">Your account is active</h2>
+        <p class="card-sub">Your details matched the Registrar's records. Your schedule, map, menu and announcements are ready.</p>
+        <button class="btn block" type="button" data-go="dashboard"><span class="btn-label">Open your dashboard <img src="assets/arrow-right.svg" width="16" height="16" alt=""></span></button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="view-dashboard" class="view" data-view="dashboard" role="region" aria-label="Overview dashboard">
+  <div class="dash">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="side-brand brand" href="#dashboard" aria-label="CampusHub overview"><span class="logo"><img src="assets/logo-cap-17.svg" width="17" height="17" alt=""></span><span class="brand-name">CampusHub</span></a>
+      <div class="side-portal">Portal</div>
+      <nav class="nav" id="sideNav">
+        <span class="nav-hover" aria-hidden="true"></span>
+        <div class="nav-group" data-role="student">
+          <button class="nav-item is-active" type="button" aria-current="page" data-go="dashboard"><svg class="nav-ico" width="19" height="19" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="5.5" height="7.1" rx="1.6"/><rect x="11.1" y="2.4" width="5.5" height="4" rx="1.6"/><rect x="11.1" y="9.5" width="5.5" height="7.1" rx="1.6"/><rect x="2.4" y="12.7" width="5.5" height="4" rx="1.6"/></svg><span>Overview</span><span class="nav-s" aria-hidden="true">Home</span></button>
+          <button class="nav-item" type="button" data-go="schedule"><img class="ico-mono" src="assets/nav-schedule.svg" width="19" height="19" alt=""><span>Schedule &amp; Calendar</span><span class="nav-s" aria-hidden="true">Schedule</span></button>
+          <button class="nav-item" type="button" data-go="menu"><img class="ico-mono" src="assets/nav-menu.svg" width="19" height="19" alt=""><span>Menu &amp; Announcements</span><span class="nav-s" aria-hidden="true">Menu</span><b class="pill pill-gold" aria-label="4 new">4</b></button>
+          <button class="nav-item" type="button" data-go="map"><img class="ico-mono" src="assets/nav-maps.svg" width="19" height="19" alt=""><span>Maps &amp; School Supplies</span><span class="nav-s" aria-hidden="true">Map</span></button>
+          <button class="nav-item" type="button" data-go="queue"><img class="ico-mono" src="assets/nav-queue.svg" width="19" height="19" alt=""><span>Cashier Queue</span><span class="nav-s" aria-hidden="true">Queue</span><b class="pill pill-live">LIVE</b></button>
+          <div class="side-label" aria-hidden="true">Account</div>
+          <button class="nav-item acct" type="button" data-go="profile"><img class="ico-mono" src="assets/nav-profile.svg" width="19" height="19" alt=""><span>Profile &amp; Settings</span></button>
+          <button class="nav-item acct" type="button" data-go="login"><img class="ico-mono" src="assets/nav-logout.svg" width="19" height="19" alt=""><span>Log out</span><span class="nav-s" aria-hidden="true">Log out</span></button>
+        </div>
+        <div class="nav-group" data-role="admin">
+          <button class="nav-item" type="button" data-go="admin"><svg class="nav-ico" width="19" height="19" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="5.5" height="7.1" rx="1.6"/><rect x="11.1" y="2.4" width="5.5" height="4" rx="1.6"/><rect x="11.1" y="9.5" width="5.5" height="7.1" rx="1.6"/><rect x="2.4" y="12.7" width="5.5" height="4" rx="1.6"/></svg><span>Dashboard</span><span class="nav-s" aria-hidden="true">Home</span></button>
+          <button class="nav-item" type="button" data-go="admin-menu"><img class="ico-mono" src="assets/nav-menu.svg" width="19" height="19" alt=""><span>Menu &amp; Events</span><span class="nav-s" aria-hidden="true">Menu</span><b class="pill pill-gold" id="adminPill" aria-label="3 pending">3</b></button>
+          <button class="nav-item" type="button" data-go="queue"><img class="ico-mono" src="assets/nav-queue.svg" width="19" height="19" alt=""><span>Cashier Queue</span><span class="nav-s" aria-hidden="true">Queue</span><b class="pill pill-live">LIVE</b></button>
+          <div class="side-label" aria-hidden="true">Account</div>
+          <button class="nav-item acct" type="button" data-go="admin" data-alt="settings"><img class="ico-mono" src="assets/nav-profile.svg" width="19" height="19" alt=""><span>Settings</span><span class="nav-s" aria-hidden="true">Settings</span></button>
+          <button class="nav-item acct" type="button" data-go="login"><img class="ico-mono" src="assets/nav-logout.svg" width="19" height="19" alt=""><span>Log out</span><span class="nav-s" aria-hidden="true">Log out</span></button>
+        </div>
+      </nav>
+      <div class="support glass spot">
+        <span class="support-ico"><img src="assets/support-headset.svg" width="18" height="18" alt=""></span>
+        <div><b>Support Desk</b><small>IT tickets · Help queue normal</small></div>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="topbar">
+        <span class="logo top-logo" aria-hidden="true"><img src="assets/logo-cap-17.svg" width="17" height="17" alt=""></span>
+        <div class="ctx"><span id="ctxTitle">1st Semester 2026</span><span class="vr ctx-sep" aria-hidden="true"></span><span class="ctx-pill" id="ctxPill">Undergrad · Computer Engineering</span></div>
+        <div class="me">
+          <button class="toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><img class="ico-mono" src="assets/theme-toggle.svg" width="18" height="18" alt=""></button>
+          <div class="who"><b id="whoName">Alex Morgan</b><small id="whoId">ID 2024-10892</small></div>
+          <button class="avatar" type="button" id="avatarBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="avatarMenu" aria-label="Account menu for Alex Morgan"><span id="whoInitials">AM</span></button>
+          <div class="menu" id="avatarMenu" role="menu">
+            <button type="button" role="menuitem" data-go="profile"><img class="ico-mono" src="assets/nav-profile.svg" width="19" height="19" alt="">Profile &amp; Settings</button>
+            <button type="button" role="menuitem" data-go="login"><img class="ico-mono" src="assets/nav-logout.svg" width="19" height="19" alt="">Log out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="overview" id="overview">
+        <section class="greeting" data-hero>
+          <p class="date">Monday, October 26</p>
+          <h1 tabindex="-1" id="greetingTitle">Good morning, Alex</h1>
+          <p>Here's everything you need to know today.</p>
+        </section>
+
+        <section class="kpis" data-group aria-label="At a glance">
+          <button class="kpi" type="button" data-go="schedule">
+            <img class="glow" src="assets/glow-schedule.svg" width="220" height="220" alt="">
+            <span class="kpi-top"><span class="tile sm t-maroon"><img src="assets/kpi-calendar.svg" width="20" height="20" alt=""></span><span class="chip-arrow"><img class="ico-mono" src="assets/kpi-arrow.svg" width="14" height="14" alt=""></span></span>
+            <span class="kpi-value"><b data-count="2">2</b><span>left</span></span>
+            <span class="kpi-label"><strong>Class Schedule</strong><small>Next: CS 101 at 11:00</small></span>
+          </button>
+          <button class="kpi" type="button" data-go="map">
+            <img class="glow" src="assets/glow-map.svg" width="220" height="220" alt="">
+            <span class="kpi-top"><span class="tile sm t-gold"><img src="assets/kpi-pin.svg" width="20" height="20" alt=""></span><span class="chip-arrow"><img class="ico-mono" src="assets/kpi-arrow.svg" width="14" height="14" alt=""></span></span>
+            <span class="kpi-value"><b data-count="4">4</b><span>min</span></span>
+            <span class="kpi-label"><strong>Campus Map</strong><small>Main Gate to NGE 404</small></span>
+          </button>
+          <button class="kpi" type="button" data-go="menu">
+            <img class="glow" src="assets/glow-cafeteria.svg" width="220" height="220" alt="">
+            <span class="kpi-top"><span class="tile sm t-orange"><img src="assets/kpi-utensils.svg" width="20" height="20" alt=""></span><span class="chip-arrow"><img class="ico-mono" src="assets/kpi-arrow.svg" width="14" height="14" alt=""></span></span>
+            <span class="kpi-value open"><span class="dot green pulse"><img src="assets/dot-green.svg" width="15" height="15" alt=""></span><b>Open</b></span>
+            <span class="kpi-label"><strong>Cafeteria</strong><small>Lunch specials · until 8:00 PM</small></span>
+          </button>
+          <button class="kpi" type="button" data-go="menu">
+            <img class="glow" src="assets/glow-announcements.svg" width="220" height="220" alt="">
+            <span class="kpi-top"><span class="tile sm t-rose"><img src="assets/kpi-megaphone.svg" width="20" height="20" alt=""></span><span class="chip-arrow"><img class="ico-mono" src="assets/kpi-arrow.svg" width="14" height="14" alt=""></span></span>
+            <span class="kpi-value"><b data-count="4">4</b><span>new</span></span>
+            <span class="kpi-label"><strong>Announcements</strong><small>Academic &amp; housing notices</small></span>
+          </button>
+        </section>
+
+        <div class="row-main">
+          <section class="panel glass" id="classesPanel" data-group aria-labelledby="classesTitle">
+            <div class="panel-head"><h2 id="classesTitle">Today's Classes</h2><button class="text-link panel-link" type="button" data-go="schedule">Full schedule →</button></div>
+            <div class="classes">
+              <div class="class">
+                <span class="bar" style="background:#8c1515"></span>
+                <div class="class-info"><strong>MATH 210 · Linear Algebra</strong><small>GLE 502 · Prof. Reyes</small></div>
+                <div class="class-when"><time>8:00 – 9:30</time><span class="status s-done">Completed</span></div>
+              </div>
+              <div class="class now">
+                <span class="bar" style="background:#d99a00"></span>
+                <div class="class-info"><strong>ENG 105 · Technical Writing</strong><small>RTL 305 · Dr. Patel</small><div class="progress" role="progressbar" aria-label="Class progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><i></i></div></div>
+                <div class="class-when"><time>9:30 – 11:00</time><span class="status s-now"><img src="assets/pill-dot-green.svg" width="6" height="6" alt="">In progress</span></div>
+              </div>
+              <div class="class">
+                <span class="bar" style="background:#e8661c"></span>
+                <div class="class-info"><strong>CS 101 · Intro to Programming</strong><small>NGE 404 · Prof. Kim</small></div>
+                <div class="class-when"><time>11:00 – 12:30</time><span class="status s-next">Up next</span></div>
+              </div>
+            </div>
+            <button class="btn sm" type="button" data-go="schedule">View full schedule</button>
+          </section>
+
+          <section class="panel glass cam-panel" id="cashierPanel" data-group aria-labelledby="cashierTitle">
+            <div class="panel-head"><h2 id="cashierTitle">Cashier Queue</h2><button class="text-link panel-link" type="button" data-go="queue">Open full view →</button></div>
+            <div class="cam" id="cam">
+              <span class="grain" aria-hidden="true"></span><span class="scan" aria-hidden="true"></span><span class="roll" aria-hidden="true"></span>
+              <span class="live"><img src="assets/live-dot-white.svg" width="6" height="6" alt="">LIVE</span>
+              <span class="cam-time">Cam 2 · 10:15</span>
+              <span class="paused" aria-hidden="true">Paused</span>
+              <div class="cam-controls">
+                <button class="cam-btn" type="button" data-cam-pause aria-label="Pause live view" aria-pressed="false"><img class="pause-ico" src="assets/cam-pause.svg" width="16" height="16" alt=""><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="#fff"/></svg></button>
+                <span>Cashier · FAO, RTL Building Ground Floor</span>
+                <button class="cam-btn" type="button" data-cam-open aria-label="Open the live view full screen"><img src="assets/cam-fullscreen.svg" width="16" height="16" alt=""></button>
+              </div>
+            </div>
+            <p class="cam-note">Live camera on the queue TV. Open Mon–Fri, 8:00 AM – 5:00 PM. Bring your student ID and assessment form when your number is called.</p>
+          </section>
+        </div>
+
+        <section id="annSection" data-group aria-labelledby="annTitle">
+          <div class="ann-head"><h2 id="annTitle">Announcements</h2><button class="text-link panel-link" type="button" data-go="menu">See all</button></div>
+          <div class="ann-grid">
+            <button class="ann glass" type="button" data-go="menu"><span class="ann-top"><span class="tag tag-red">Deadline</span><span class="ann-date">Oct 25 · 11:59 PM</span></span><strong>Course Add / Drop final cutoff</strong></button>
+            <button class="ann glass" type="button" data-go="menu"><span class="ann-top"><span class="tag tag-amber">Advisory</span><span class="ann-date">Oct 27 · 10:00 PM</span></span><strong>Network maintenance, ACAD Building</strong></button>
+            <button class="ann glass" type="button" data-go="menu"><span class="ann-top"><span class="tag tag-maroon">Exams</span><span class="ann-date">Dec 9 · All day</span></span><strong>Final examinations begin</strong></button>
+            <button class="ann glass" type="button" data-go="menu"><span class="ann-top"><span class="tag tag-maroon">Housing</span><span class="ann-date">Oct 12 · 5:00 PM</span></span><strong>Dormitory applications for 2nd semester</strong></button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="camModal" hidden role="dialog" aria-modal="true" aria-label="Cashier queue live view">
+  <div class="modal-scrim" data-cam-close></div>
+  <div class="modal-stage">
+    <button class="modal-close" type="button" data-cam-close aria-label="Close live view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><i aria-hidden="true"></i><span></span></div>
+<p class="sr-only" id="announcer" aria-live="polite"></p>
+<p class="offline" id="offlineBar" role="status" hidden>You're offline. Showing what CampusHub saved at <span></span>; it refreshes when you reconnect.</p>
+<script>
+// Demo clock: every page reads the time as Monday, Oct 26 2026, 10:15. Add ?now=2026-10-27T13:00 to the URL to try another moment.
+(() => {
+  const m = /[?&]now=([^&#]+)/.exec(location.search);
+  const target = new Date(m ? decodeURIComponent(m[1]) : '2026-10-26T10:15:00').getTime();
+  if (Number.isNaN(target)) return;
+  const Real = Date, shift = target - Real.now();
+  window.Date = class extends Real {
+    constructor(...a) { super(...(a.length ? a : [Real.now() + shift])); }
+    static now() { return Real.now() + shift; }
+  };
+})();
+</script>
+<script src="data.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","motion":"https://cdn.jsdelivr.net/npm/motion@14.9.0/+esm"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { animate, inView } from 'motion';
+const PAGE_HTML = '<!doctype html>\n' + document.documentElement.outerHTML; // untouched copy for the device preview
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
+const mqPhone = matchMedia('(max-width: 720px)');
+const reduced = () => mqReduce.matches;
+const EASE = [0.22, 1, 0.36, 1];
+const EASE_IN = [0.64, 0, 0.78, 0];
+const EASE_IO = [0.65, 0, 0.35, 1];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const travel = () => (mqPhone.matches ? 8 : 12);
+
+const views = { login: $('#view-login'), signup: $('#view-signup'), dashboard: $('#view-dashboard') };
+// Routes besides login/signup/dashboard live in pages/<id>.js (see CONTRACT.md). App pages render inside the dashboard shell.
+const PAGE_IDS = ['schedule', 'menu', 'map', 'queue', 'profile', 'forgot', 'admin', 'admin-menu'];
+const APP = new Set(['dashboard']);
+const pages = { dashboard: { mod: null, el: $('#overview') } };
+let page = 'dashboard';
+const viewOf = r => (APP.has(r) ? 'dashboard' : r);
+const isRoute = r => !!views[r] || APP.has(r);
+const authNav = $('#authNav');
+const announcer = $('#announcer');
+
+function clean(els) {
+  for (const el of els) if (el) { el.style.opacity = ''; el.style.transform = ''; }
+}
+function hide(els, y = travel()) {
+  for (const el of els) if (el) { el.style.opacity = '0'; el.style.transform = `translateY(${y}px)`; }
+}
+function rise(els, { delay = 0, duration = 1, y = travel(), each = 0 } = {}) {
+  const list = els.filter(Boolean);
+  if (!list.length) return Promise.resolve();
+  if (reduced()) { clean(list); return Promise.resolve(); }
+  const step = mqPhone.matches ? 0 : each;
+  return Promise.all(list.map((el, i) =>
+    animate(el, { opacity: [0, 1], y: [y, 0] }, { duration, delay: delay + i * step, ease: EASE }).finished.then(() => clean([el]))
+  ));
+}
+function leave(els, { duration = 0.32, y = -8 } = {}) {
+  const list = els.filter(Boolean);
+  if (reduced()) { for (const el of list) el.style.opacity = '0'; return Promise.resolve(); }
+  return Promise.all(list.map(el => animate(el, { opacity: [1, 0], y: [0, y] }, { duration, ease: EASE_IN }).finished));
+}
+function say(msg) {
+  announcer.textContent = '';
+  setTimeout(() => { announcer.textContent = msg; }, 60);
+}
+
+const Scene = (() => {
+  const canvas = $('#scene');
+  const BASE = 0.6, NEAR = -6, DEPTH = 150;
+  const VIEW = {
+    login: { cx: 0, cy: 0, cz: 0, rx: 0, ry: 0, calm: 1 },
+    signup: { cx: 6.5, cy: 1.4, cz: 2, rx: -0.03, ry: -0.15, calm: 1 },
+    forgot: { cx: -6, cy: 1, cz: 2, rx: 0.03, ry: 0.14, calm: 1 },
+    dashboard: { cx: 0, cy: -2, cz: 0, rx: 0.06, ry: 0.02, calm: 0.5 }
+  };
+  const LIGHT = ['#8c1515', '#a51d22', '#b4433f', '#d7263d', '#e3a008', '#efc24d', '#e8661c'];
+  const DARK = ['#ff6b6b', '#ff8f70', '#e3606f', '#ffcf5a', '#f2b705', '#ffd9a0', '#ff9f9f'];
+  const st = { speed: BASE, kick: 0, cx: 0, cy: 0, cz: 0, rx: 0, ry: 0, calm: 1, mx: 0, my: 0 };
+  const ptr = { x: 0, y: 0 };
+  let renderer, scene, camera, map, streak, viewAnim, warpAnim;
+  let layers = [], bursts = [], ready = false, dark = false, raf = 0, last = 0, fps = 60, hot = 0;
+
+  function sprite() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const g = c.getContext('2d');
+    const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, 'rgba(255,255,255,1)');
+    grd.addColorStop(0.3, 'rgba(255,255,255,0.8)');
+    grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+  }
+  function makeLayer(count, size, base) {
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      let x, y;
+      do { x = (Math.random() * 2 - 1) * 70; y = (Math.random() * 2 - 1) * 42; } while (Math.abs(x) < 7 && Math.abs(y) < 4.5);
+      pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = NEAR - Math.random() * DEPTH;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const mat = new THREE.PointsMaterial({ size, map, vertexColors: true, transparent: true, depthWrite: false, sizeAttenuation: true, opacity: base });
+    const pts = new THREE.Points(geo, mat);
+    pts.frustumCulled = false;
+    scene.add(pts);
+    return { pos, col, geo, mat, base };
+  }
+  function makeStreak(src) {
+    const n = src.pos.length / 3;
+    const pos = new Float32Array(n * 6);
+    const col = new Float32Array(n * 6);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const mat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, opacity: 0 });
+    const lines = new THREE.LineSegments(geo, mat);
+    lines.frustumCulled = false;
+    lines.visible = false;
+    scene.add(lines);
+    return { pos, col, geo, mat, lines, src };
+  }
+  function paint() {
+    const pal = dark ? DARK : LIGHT;
+    const c = new THREE.Color();
+    const bg = new THREE.Color(dark ? 0x130c0c : 0xf7f3f1);
+    const blend = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
+    for (const L of layers) {
+      for (let i = 0; i < L.col.length; i += 3) {
+        c.set(pal[(Math.random() * pal.length) | 0]);
+        L.col[i] = c.r; L.col[i + 1] = c.g; L.col[i + 2] = c.b;
+      }
+      L.geo.attributes.color.needsUpdate = true;
+      L.mat.blending = blend;
+      L.mat.needsUpdate = true;
+    }
+    const s = streak.src.col, sc = streak.col;
+    for (let i = 0, j = 0; i < s.length; i += 3, j += 6) {
+      sc[j] = s[i]; sc[j + 1] = s[i + 1]; sc[j + 2] = s[i + 2];
+      sc[j + 3] = bg.r; sc[j + 4] = bg.g; sc[j + 5] = bg.b;
+    }
+    streak.geo.attributes.color.needsUpdate = true;
+    streak.mat.blending = blend;
+    streak.mat.needsUpdate = true;
+    scene.fog.color.copy(bg);
+  }
+  function init() {
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
+    } catch (e) {
+      canvas.remove();
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(innerWidth, innerHeight, false);
+    renderer.setClearColor(0x000000, 0);
+    scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0xf7f3f1, 36, 150);
+    camera = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, 0.1, 400);
+    map = sprite();
+    const k = innerWidth < 720 ? 0.55 : 1;
+    layers = [makeLayer(Math.round(1150 * k), 0.11, 0.5), makeLayer(Math.round(380 * k), 0.22, 0.55), makeLayer(Math.round(26 * k), 1.5, 0.12)];
+    streak = makeStreak(layers[1]);
+    dark = document.body.dataset.mode === 'dark';
+    paint();
+    addEventListener('resize', resize);
+    addEventListener('pointermove', e => {
+      ptr.x = (e.clientX / innerWidth) * 2 - 1;
+      ptr.y = (e.clientY / innerHeight) * 2 - 1;
+      kick();
+    }, { passive: true });
+    document.addEventListener('visibilitychange', kick);
+    mqReduce.addEventListener('change', kick);
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); ready = false; });
+    ready = true;
+    kick();
+  }
+  function resize() {
+    if (!ready) return;
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    kick();
+  }
+  function kick() {
+    if (ready && !raf && !document.hidden) raf = requestAnimationFrame(loop);
+  }
+  function loop(now) {
+    raf = 0;
+    if (!ready || document.hidden) return;
+    if (reduced()) { last = 0; draw(0); return; }
+    raf = requestAnimationFrame(loop);
+    const frame = hot > now || fps === 60 ? 16.7 : 33.3;
+    if (last && now - last < frame - 1.5) return;
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+    last = now;
+    draw(dt);
+  }
+  function draw(dt) {
+    const e = Math.min(1, dt * 2.5);
+    st.mx += (ptr.x - st.mx) * e;
+    st.my += (ptr.y - st.my) * e;
+    camera.position.set(st.cx + st.mx * 1.1, st.cy - st.my * 0.7, st.cz);
+    camera.rotation.set(st.rx + st.my * 0.018, st.ry - st.mx * 0.028, 0);
+    const fov = 52 + st.kick * 20;
+    if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
+    const dz = st.speed * dt;
+    const glow = dark ? 1.35 : 1;
+    for (let l = 0; l < layers.length; l++) {
+      const L = layers[l], a = L.pos;
+      for (let i = 2; i < a.length; i += 3) {
+        let z = a[i] + dz;
+        if (z > NEAR) z -= DEPTH; else if (z < NEAR - DEPTH) z += DEPTH;
+        a[i] = z;
+      }
+      L.geo.attributes.position.needsUpdate = true;
+      L.mat.opacity = L.base * st.calm * glow;
+    }
+    const sp = Math.abs(st.speed);
+    const amount = Math.max(0, Math.min(0.8, (sp - 5) / 45));
+    streak.lines.visible = amount > 0.01;
+    if (streak.lines.visible) {
+      const len = Math.min(18, sp * 0.075) * (st.speed < 0 ? -1 : 1);
+      const m = streak.src.pos, s = streak.pos;
+      for (let i = 0, j = 0; i < m.length; i += 3, j += 6) {
+        s[j] = m[i]; s[j + 1] = m[i + 1]; s[j + 2] = m[i + 2];
+        s[j + 3] = m[i]; s[j + 4] = m[i + 1]; s[j + 5] = m[i + 2] - len;
+      }
+      streak.geo.attributes.position.needsUpdate = true;
+      streak.mat.opacity = amount;
+    }
+    for (let b = bursts.length - 1; b >= 0; b--) {
+      const B = bursts[b];
+      B.t += dt;
+      const damp = Math.exp(-2.2 * dt);
+      for (let i = 0; i < B.pos.length; i += 3) {
+        B.vel[i] *= damp; B.vel[i + 1] = B.vel[i + 1] * damp - 1.6 * dt; B.vel[i + 2] *= damp;
+        B.pos[i] += B.vel[i] * dt; B.pos[i + 1] += B.vel[i + 1] * dt; B.pos[i + 2] += B.vel[i + 2] * dt;
+      }
+      B.geo.attributes.position.needsUpdate = true;
+      B.mat.opacity = Math.max(0, 1 - B.t / 1.7);
+      if (B.t > 1.7) {
+        scene.remove(B.pts); B.geo.dispose(); B.mat.dispose(); bursts.splice(b, 1);
+      }
+    }
+    renderer.render(scene, camera);
+  }
+  function setView(name, duration = 1.2) {
+    const v = VIEW[name];
+    fps = name === 'dashboard' ? 30 : 60;
+    if (!ready) return;
+    if (viewAnim) viewAnim.stop();
+    if (!duration || reduced()) { Object.assign(st, v); kick(); return; }
+    hot = performance.now() + duration * 1000 + 200;
+    viewAnim = animate(st, v, { duration, ease: EASE_IO });
+    kick();
+  }
+  function intro(name) {
+    if (!ready || reduced()) return;
+    const z = VIEW[name].cz;
+    st.cz = z + 9;
+    hot = performance.now() + 2800;
+    animate(st, { cz: z }, { duration: 2.6, ease: [0.16, 1, 0.3, 1] });
+    kick();
+  }
+  async function warp(dir = 1) {
+    if (!ready || reduced()) return;
+    hot = performance.now() + 2600;
+    kick();
+    if (warpAnim) warpAnim.stop();
+    warpAnim = animate(st, { speed: 95 * dir, kick: 1 }, { duration: 0.55, ease: [0.55, 0, 0.75, 0.2] });
+    await warpAnim.finished;
+    await wait(200);
+    warpAnim = animate(st, { speed: BASE, kick: 0 }, { duration: 1.05, ease: [0.16, 1, 0.3, 1] });
+    await warpAnim.finished;
+  }
+  function setMode(isDark) {
+    dark = isDark;
+    if (!ready) return;
+    paint();
+    kick();
+  }
+  function burst(x, y) {
+    if (!ready || reduced()) return;
+    const n = 150;
+    const pos = new Float32Array(n * 3), vel = new Float32Array(n * 3), col = new Float32Array(n * 3);
+    const origin = new THREE.Vector3((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize().multiplyScalar(16).add(camera.position);
+    const pal = dark ? ['#ffcf5a', '#f2b705', '#ff8f70', '#ffd9a0'] : ['#e3a008', '#efc24d', '#8c1515', '#d7263d'];
+    const c = new THREE.Color();
+    for (let i = 0; i < n; i++) {
+      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, r = Math.sqrt(1 - u * u), sp = 3 + Math.random() * 6;
+      pos[i * 3] = origin.x; pos[i * 3 + 1] = origin.y; pos[i * 3 + 2] = origin.z;
+      vel[i * 3] = r * Math.cos(th) * sp; vel[i * 3 + 1] = u * sp + 2; vel[i * 3 + 2] = r * Math.sin(th) * sp;
+      c.set(pal[(Math.random() * pal.length) | 0]);
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const mat = new THREE.PointsMaterial({ size: 0.16, map, vertexColors: true, transparent: true, depthWrite: false, blending: dark ? THREE.AdditiveBlending : THREE.NormalBlending });
+    const pts = new THREE.Points(geo, mat);
+    pts.frustumCulled = false;
+    scene.add(pts);
+    bursts.push({ pts, geo, mat, pos, vel, t: 0 });
+    hot = performance.now() + 1900;
+    kick();
+  }
+  return { init, setView, intro, warp, setMode, burst };
+})();
+
+const auroraSets = {};
+for (const s of $$('#aurora .set')) auroraSets[s.dataset.set] = s;
+function aurora(name, duration = 1.1, delay = 0) {
+  if (!auroraSets[name]) name = 'signup';
+  const u = Math.min(1.4, Math.max(0.4, innerWidth / 1440));
+  for (const key in auroraSets) {
+    const set = auroraSets[key];
+    const on = key === name;
+    const now = parseFloat(getComputedStyle(set).opacity) || 0;
+    if (!duration || reduced()) { set.style.opacity = on ? '1' : '0'; set.style.transform = ''; continue; }
+    if (on && now < 0.99) animate(set, { opacity: [now, 1], x: [60 * u, 0] }, { duration, delay, ease: EASE });
+    if (!on && now > 0.01) animate(set, { opacity: [now, 0], x: [0, -60 * u] }, { duration: duration * 0.6, ease: EASE_IN });
+  }
+}
+function bloom(strength, delay = 0) {
+  if (reduced()) return;
+  animate($('#bloom'), { opacity: [0, strength, 0] }, { duration: 1.1, delay, ease: 'easeInOut', times: [0, 0.4, 1] });
+}
+
+function setNav(view, instant = false) {
+  const show = view !== 'dashboard';
+  const swap = $('#navSwap');
+  const toSignup = view === 'login' || view === 'dashboard';
+  $('.tagline', authNav).textContent = view === 'forgot' ? 'Account Recovery' : 'Unified Academic Gateway';
+  swap.dataset.state = toSignup ? 'login' : 'signup';
+  swap.setAttribute('href', toSignup ? '#signup' : '#login');
+  swap.setAttribute('aria-label', toSignup ? 'Activate account' : 'Sign in');
+  authNav.inert = !show;
+  if (instant || reduced()) {
+    authNav.style.opacity = show ? '' : '0';
+    authNav.style.visibility = show ? '' : 'hidden';
+    return;
+  }
+  if (show) {
+    if (authNav.style.visibility !== 'hidden' && authNav.style.opacity === '') return;
+    authNav.style.visibility = '';
+    animate(authNav, { opacity: [0, 1] }, { duration: 0.4, ease: EASE }).finished.then(() => { authNav.style.opacity = ''; });
+  } else {
+    animate(authNav, { opacity: [1, 0] }, { duration: 0.25, ease: EASE_IN }).finished.then(() => {
+      if (viewOf(current) === 'dashboard') authNav.style.visibility = 'hidden';
+    });
+  }
+}
+
+let current = null, busy = false, queued = null;
+const pending = { login: [], signup: [], dashboard: [] };
+
+function setActive(name, also) {
+  for (const key in views) {
+    const v = views[key];
+    v.classList.toggle('is-active', key === name || key === also);
+    v.inert = key !== name || !!also;
+    v.setAttribute('aria-hidden', String(key !== name));
+  }
+}
+function reveal(view, observed, els, { base = 0, each = 0, onReveal } = {}) {
+  const list = els.filter(Boolean);
+  if (!observed || !list.length) return;
+  if (reduced()) { clean(list); if (onReveal) onReveal(0); return; }
+  hide(list);
+  let fired = false, stop = null;
+  const tall = observed.getBoundingClientRect().height > innerHeight;
+  stop = inView(observed, () => {
+    if (fired) return;
+    fired = true;
+    if (stop) stop();
+    pending[view] = pending[view].filter(p => p.els !== list);
+    rise(list, { delay: base + 0.1, duration: 1, each });
+    if (onReveal) onReveal(base + 0.1);
+  }, { amount: tall ? 'some' : 0.15 });
+  pending[view].push({ stop: () => { fired = true; if (stop) stop(); }, els: list });
+}
+function cancelPending(view) {
+  for (const p of pending[view]) { p.stop(); clean(p.els); }
+  pending[view] = [];
+}
+function dashGroups(D) {
+  return [$('.kpis', D), $('#classesPanel'), $('#cashierPanel'), $('#annSection')];
+}
+function enterView(name, { hero = true, card = true, base = 0 } = {}) {
+  const v = views[name];
+  if (name === 'dashboard' && page !== 'dashboard') { enterPage(page, base); return; }
+  if (pages[name] && pages[name].mod) pages[name].mod.enter?.(v, ch, base);
+  if (hero) rise($$('[data-hero] > *', v), { delay: base, duration: 0.8 });
+  if (name === 'dashboard') {
+    reveal(name, $('.kpis', v), $$('.kpi', v), { base, onReveal: countUps });
+    reveal(name, $('#classesPanel'), [$('#classesPanel')], { base, onReveal: fillProgress });
+    reveal(name, $('#cashierPanel'), [$('#cashierPanel')], { base });
+    reveal(name, $('#annSection'), [$('.ann-head', v), ...$$('.ann', v)], { base });
+    return;
+  }
+  const steps = $$('.step', v);
+  if (steps.length) reveal(name, $('[data-steps]', v), steps, { base, each: 0.1 });
+  const feats = $$('.feature', v);
+  if (feats.length) reveal(name, $('.features', v), feats, { base });
+  if (card) reveal(name, $('.card', v), [$('.card', v)], { base });
+}
+function countUps(delay) {
+  for (const b of $$('[data-count]', views.dashboard)) {
+    const n = Number(b.dataset.count);
+    if (reduced()) { b.textContent = String(n); continue; }
+    b.textContent = '0';
+    animate(0, n, { duration: 0.9, delay, ease: EASE, onUpdate: v => { b.textContent = String(Math.round(v)); } });
+  }
+}
+function fillProgress(delay) {
+  const bar = $('.progress i', views.dashboard);
+  if (!bar || reduced()) return;
+  animate(bar, { scaleX: [0, 0.6] }, { duration: 1.2, delay: delay + 0.2, ease: EASE }).finished.then(() => clean([bar]));
+}
+
+function finishLeave(from) {
+  const A = views[from];
+  cancelPending(from);
+  A.classList.remove('is-active');
+  for (const c of $$('.card', A)) c.classList.remove('is-ghost');
+  clean($$('[data-hero] > *, .feature, .step, .card, .card-inner, .kpi, .panel, .ann, .ann-head, .sidebar, .topbar, .page, .overview', A));
+  const pg = from === 'dashboard' ? pages[page] : pages[from];
+  if (pg && pg.mod) pg.mod.leave?.(pg.el, ch);
+  if (from === 'signup') resetSignup();
+  if (from === 'login') resetBtn($('#loginForm .btn'));
+}
+
+async function authSwap(from, to) {
+  const A = views[from], B = views[to];
+  const cardA = $('.card', A), cardB = $('.card', B);
+  const innerA = $('.card-inner', A), innerB = $('.card-inner', B);
+  const heroB = $$('[data-hero] > *', B);
+  if (to === 'signup') resetSignup();
+  B.scrollTop = 0;
+  hide([...heroB, innerB, ...$$('.step, .feature', B)]);
+  const ra = cardA.getBoundingClientRect();
+  const rb = cardB.getBoundingClientRect();
+  setActive(from, to);
+  document.body.dataset.view = to;
+  setNav(to);
+  cardA.classList.add('is-ghost');
+  cardB.classList.add('is-ghost');
+  const radius = parseFloat(getComputedStyle(cardB).borderTopLeftRadius) || 30;
+  const sx = ra.width / rb.width, sy = ra.height / rb.height;
+  const shell = document.createElement('div');
+  shell.className = 'morph-shell';
+  Object.assign(shell.style, {
+    left: `${rb.left}px`, top: `${rb.top}px`, width: `${rb.width}px`, height: `${rb.height}px`, transformOrigin: '0 0',
+    transform: `translate(${ra.left - rb.left}px, ${ra.top - rb.top}px) scale(${sx}, ${sy})`,
+    borderRadius: `${radius / sx}px / ${radius / sy}px`
+  });
+  document.body.appendChild(shell);
+  Scene.setView(to, 1.3);
+  aurora(to, 1.1, 0.12);
+  leave([...$$('[data-hero] > *', A), ...$$('.step, .feature', A)], { duration: 0.3 });
+  leave([innerA], { duration: 0.2 });
+  const morph = animate(shell, {
+    transform: [`translate(${ra.left - rb.left}px, ${ra.top - rb.top}px) scale(${sx}, ${sy})`, 'translate(0px, 0px) scale(1, 1)'],
+    borderRadius: [`${radius / sx}px / ${radius / sy}px`, `${radius}px / ${radius}px`]
+  }, { duration: 0.62, delay: 0.08, ease: EASE_IO });
+  await wait(470);
+  rise(heroB, { duration: 0.8 });
+  const innerIn = rise([innerB], { duration: 0.5, y: 8, delay: 0.12 });
+  await morph.finished;
+  cardB.classList.remove('is-ghost');
+  shell.remove();
+  enterView(to, { hero: false, card: false });
+  await innerIn;
+  finishLeave(from);
+}
+
+async function warpIn(from) {
+  const A = views[from], D = views.dashboard;
+  const card = $('.card', A);
+  const chrome = [$('.sidebar', D), $('.topbar', D)];
+  D.scrollTop = 0;
+  for (const el of chrome) el.style.opacity = '0';
+  hide(page === 'dashboard' ? [...$$('[data-hero] > *', D), ...$$('.kpi, .panel, .ann, .ann-head', D)] : [pages[page].el]);
+  setActive(from, 'dashboard');
+  document.body.dataset.view = 'dashboard';
+  setNav('dashboard');
+  Scene.setView('dashboard', 1.5);
+  Scene.warp(1);
+  bloom(0.5, 0.2);
+  aurora('dashboard', 1, 0.55);
+  leave([...$$('[data-hero] > *', A), ...$$('.step, .feature', A)], { duration: 0.35 });
+  animate(card, { opacity: [1, 0], scale: [1, 1.06] }, { duration: 0.5, ease: EASE_IN });
+  await wait(560);
+  for (const el of chrome) animate(el, { opacity: [0, 1] }, { duration: 0.45, ease: EASE }).finished.then(() => clean([el]));
+  enterView('dashboard');
+  await wait(600);
+  finishLeave(from);
+}
+
+async function warpOut(to) {
+  const D = views.dashboard, B = views[to];
+  cancelPending('dashboard');
+  closeMenus();
+  await closeCam(true);
+  const parts = [$('.sidebar', D), $('.topbar', D), ...$$('[data-hero] > *', D), ...$$('.kpi, .panel, .ann, .ann-head', D), pages[page].el];
+  leave(parts, { duration: 0.3, y: -6 });
+  Scene.setView(to, 1.3);
+  Scene.warp(-1);
+  bloom(0.32, 0.1);
+  aurora(to, 1, 0.35);
+  B.scrollTop = 0;
+  if (to === 'signup') resetSignup();
+  hide([...$$('[data-hero] > *', B), $('.card', B), ...$$('.feature, .step', B)]);
+  await wait(380);
+  setActive('dashboard', to);
+  document.body.dataset.view = to;
+  setNav(to);
+  enterView(to);
+  await wait(420);
+  finishLeave('dashboard');
+}
+
+async function crossfade(from, to) {
+  const veil = $('#veil');
+  await animate(veil, { opacity: [0, 1] }, { duration: 0.15 }).finished;
+  setActive(to);
+  document.body.dataset.view = to;
+  setNav(to, true);
+  aurora(to, 0);
+  Scene.setView(to, 0);
+  finishLeave(from);
+  if (to === 'signup') resetSignup();
+  await animate(veil, { opacity: [1, 0] }, { duration: 0.2 }).finished;
+}
+
+function mount(to) {
+  setActive(to);
+  document.body.dataset.view = to;
+  setNav(to, true);
+  aurora(to, 0);
+  Scene.setView(to, 0);
+  Scene.intro(to);
+  enterView(to);
+}
+
+const LABELS = { login: 'Sign in', signup: 'Create your CampusHub account', dashboard: 'Overview dashboard' };
+function arrived(to, navigated) {
+  const p = pages[to];
+  say(LABELS[to] || (p && p.mod ? p.mod.title : ''));
+  if (!navigated) return;
+  const focusTarget = { login: '#loginUser', signup: '#suId', dashboard: '#greetingTitle' }[to];
+  const el = focusTarget ? $(focusTarget) : p && $('h1, input', p.el);
+  if (el) el.focus({ preventScroll: true });
+}
+
+function viewFromHash() {
+  const h = location.hash.slice(1).split(/[/?]/)[0];
+  return isRoute(h) ? h : 'login';
+}
+async function go(to, { push = true } = {}) {
+  if (!isRoute(to)) return;
+  if (busy) { queued = to; return; }
+  if (to === current) { if (APP.has(to)) views.dashboard.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); return; }
+  busy = true;
+  document.body.classList.add('is-busy');
+  const from = current, fv = from && viewOf(from), tv = viewOf(to);
+  current = to;
+  if (push) { try { history.pushState({ view: to }, '', location.href.split('#')[0] + '#' + to); } catch (e) {} }
+  try {
+    if (tv === 'dashboard' && fv !== 'dashboard') showPage(to);
+    if (!from) mount(tv);
+    else if (fv === tv) await pageSwap(to);
+    else if (reduced()) await crossfade(fv, tv);
+    else if (tv === 'dashboard') await warpIn(fv);
+    else if (fv === 'dashboard') await warpOut(tv);
+    else await authSwap(fv, tv);
+  } catch (err) {
+    console.error(err);
+    for (const s of $$('.morph-shell')) s.remove();
+    if (fv && fv !== tv) finishLeave(fv);
+  }
+  setActive(tv);
+  busy = false;
+  document.body.classList.remove('is-busy');
+  arrived(to, !!from);
+  if (queued && queued !== current) { const q = queued; queued = null; go(q); } else queued = null;
+}
+addEventListener('popstate', () => go(viewFromHash(), { push: false }));
+addEventListener('hashchange', () => go(viewFromHash(), { push: false }));
+
+const toastEl = $('#toast');
+let toastTimer = 0;
+function toast(msg) {
+  $('span', toastEl).textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+
+function shake(el) {
+  if (!el || reduced()) return;
+  animate(el, { x: [0, -8, 7, -5, 3, 0] }, { duration: 0.42, ease: 'easeOut' }).finished.then(() => clean([el]));
+}
+async function working(btn, msg, ms) {
+  btn.disabled = true;
+  btn.setAttribute('aria-busy', 'true');
+  say(msg);
+  btn.classList.add('is-loading');
+  await wait(ms);
+  btn.classList.remove('is-loading');
+  btn.classList.add('is-done');
+  await wait(reduced() ? 150 : 420);
+}
+function resetBtn(btn) {
+  if (!btn) return;
+  btn.disabled = false;
+  btn.removeAttribute('aria-busy');
+  btn.classList.remove('is-loading', 'is-done');
+}
+
+function errorEl(input) {
+  return document.getElementById((input.getAttribute('aria-describedby') || '').split(' ')[0]);
+}
+function setLoginError(input, msg) {
+  input.closest('.input').classList.toggle('is-invalid', !!msg);
+  input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  const err = errorEl(input);
+  if (err) err.textContent = msg || '';
+}
+const loginForm = $('#loginForm');
+loginForm.addEventListener('input', e => { if (e.target.matches('input:not([type=checkbox])')) setLoginError(e.target, ''); });
+loginForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (busy) return;
+  if (lock.left > 0) { shake($('#loginLock')); return; }
+  const user = $('#loginUser'), pass = $('#loginPass');
+  const errors = [];
+  if (!user.value.trim()) errors.push([user, 'Enter your username, such as a.morgan.']);
+  if (!pass.value) errors.push([pass, 'Enter your password.']);
+  setLoginError(user, '');
+  setLoginError(pass, '');
+  if (errors.length) {
+    for (const [el, msg] of errors) setLoginError(el, msg);
+    shake($('.card-inner', views.login));
+    errors[0][0].focus();
+    return;
+  }
+  const btn = loginForm.querySelector('.btn');
+  if (pass.value.length >= 8) {
+    lock.fails = 0;
+    await working(btn, 'Signing you in', 650);
+    go(/^admin/i.test(user.value.trim()) ? 'admin' : 'dashboard');
+    return;
+  }
+  btn.disabled = true;
+  btn.classList.add('is-loading');
+  say('Signing you in');
+  await wait(650);
+  resetBtn(btn);
+  if (++lock.fails >= LOCK_TRIES) { startLock(); return; }
+  const n = LOCK_TRIES - lock.fails;
+  setLoginError(pass, `Wrong username or password. ${n} ${n === 1 ? 'try' : 'tries'} left before your account is locked.`);
+  shake($('.card-inner', views.login));
+  pass.select();
+});
+// Lockout after 5 failed sign-ins (FR-09 / AC-05); in memory only, so a reload clears it
+const LOCK_TRIES = 5, lock = { fails: 0, left: 0, tick: 0 };
+function paintLock() {
+  const box = $('#loginLock'), on = lock.left > 0;
+  box.hidden = !on;
+  loginForm.querySelector('.btn').disabled = on;
+  $('[data-left]', box).textContent = `${Math.floor(lock.left / 60)}:${String(lock.left % 60).padStart(2, '0')}`;
+}
+function startLock() {
+  lock.left = 15 * 60;
+  setLoginError($('#loginPass'), '');
+  paintLock();
+  if (!reduced()) animate($('#loginLock'), { opacity: [0, 1], y: [-6, 0] }, { duration: 0.35, ease: EASE });
+  shake($('.card-inner', views.login));
+  clearInterval(lock.tick);
+  lock.tick = setInterval(() => { if (--lock.left <= 0) { clearInterval(lock.tick); lock.fails = 0; say('You can sign in again.'); } paintLock(); }, 1000);
+}
+
+const su = { id: $('#suId'), dob: $('#suDob'), email: $('#suEmail'), pass: $('#suPass'), confirm: $('#suConfirm') };
+const segs = $$('.strength i');
+const SEG = ['var(--red)', 'var(--amber)', 'var(--amber)', 'var(--green)'];
+const STRENGTH = ['Use 8 or more characters', 'Weak password', 'Fair password', 'Good password', 'Strong password'];
+function strengthOf(v) {
+  let s = 0;
+  if (v.length >= 8) s++;
+  if (/[a-z]/.test(v) && /[A-Z]/.test(v)) s++;
+  if (/\d/.test(v)) s++;
+  if (/[^A-Za-z0-9]/.test(v)) s++;
+  return v.length < 8 ? Math.min(s, 1) : s;
+}
+const checks = {
+  id: v => (/^\d{4}-\d{5}$/.test(v) ? '' : 'Enter your 9-digit Student ID, like 2024-10892.'),
+  dob: v => {
+    const m = v.match(/^(\d{2}) \/ (\d{2}) \/ (\d{4})$/);
+    if (!m) return 'Enter your birth date as MM / DD / YYYY.';
+    const mo = Number(m[1]), d = Number(m[2]), y = Number(m[3]);
+    const date = new Date(y, mo - 1, d);
+    if (date.getMonth() !== mo - 1 || date.getDate() !== d || y < 1950 || y > 2012) return 'Check the month, day and year.';
+    return '';
+  },
+  email: v => (/^[^\s@]+@campushub\.university\.edu$/i.test(v.trim()) ? '' : 'Use your @campushub.university.edu address.'),
+  pass: v => (strengthOf(v) >= 3 ? '' : 'Use 8+ characters with upper and lower case and a number or symbol.'),
+  confirm: v => (v && v === su.pass.value ? '' : "Passwords don't match yet.")
+};
+function hintOf(input) { return document.getElementById(input.getAttribute('aria-describedby')); }
+function setHint(input, text, tone = '') {
+  const h = hintOf(input);
+  h.textContent = text;
+  h.className = tone ? `hint ${tone}` : 'hint';
+}
+function markField(key, msg) {
+  const input = su[key];
+  const box = input.closest('.input');
+  box.classList.toggle('is-invalid', !!msg);
+  input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  if (key === 'pass') { paintStrength(msg); return; }
+  if (key === 'confirm') { paintConfirm(msg); return; }
+  const def = hintOf(input).dataset.default || '';
+  setHint(input, msg || def, msg ? 'bad' : '');
+  if (key === 'email') box.classList.toggle('is-valid', !msg);
+}
+function paintStrength(error) {
+  const v = su.pass.value;
+  const s = v ? strengthOf(v) : 0;
+  segs.forEach((seg, i) => {
+    seg.classList.toggle('on', i < s);
+    seg.style.setProperty('--seg', SEG[Math.max(0, s - 1)]);
+  });
+  if (error) { setHint(su.pass, error, 'bad'); return; }
+  setHint(su.pass, STRENGTH[s], s >= 3 ? 'ok' : s === 0 ? '' : 'bad');
+}
+function paintConfirm(error) {
+  const v = su.confirm.value;
+  const ok = !!v && v === su.pass.value;
+  su.confirm.closest('.input').classList.toggle('is-valid', ok);
+  if (ok) setHint(su.confirm, 'Passwords match', 'ok');
+  else if (error || v) setHint(su.confirm, error || "Passwords don't match yet.", 'bad');
+  else setHint(su.confirm, 'Re-enter your password', '');
+}
+su.id.addEventListener('input', () => {
+  const d = su.id.value.replace(/\D/g, '').slice(0, 9);
+  su.id.value = d.length > 4 ? `${d.slice(0, 4)}-${d.slice(4)}` : d;
+  if (su.id.closest('.input').classList.contains('is-invalid') && !checks.id(su.id.value)) markField('id', '');
+});
+su.dob.addEventListener('input', e => {
+  if (e.inputType && e.inputType.startsWith('delete')) return;
+  const d = su.dob.value.replace(/\D/g, '').slice(0, 8);
+  let out = d.slice(0, 2);
+  if (d.length > 2) out += ` / ${d.slice(2, 4)}`;
+  if (d.length > 4) out += ` / ${d.slice(4)}`;
+  su.dob.value = out;
+  if (su.dob.closest('.input').classList.contains('is-invalid') && !checks.dob(su.dob.value)) markField('dob', '');
+});
+su.email.addEventListener('input', () => {
+  const ok = !checks.email(su.email.value);
+  su.email.closest('.input').classList.toggle('is-valid', ok);
+  if (ok) markField('email', '');
+});
+su.pass.addEventListener('input', () => { su.pass.closest('.input').classList.remove('is-invalid'); paintStrength(); paintConfirm(); });
+su.confirm.addEventListener('input', () => { su.confirm.closest('.input').classList.remove('is-invalid'); paintConfirm(); });
+for (const key of ['id', 'dob', 'email']) {
+  su[key].addEventListener('blur', () => { if (su[key].value) markField(key, checks[key](su[key].value)); });
+}
+const signupForm = $('#signupForm');
+signupForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (busy) return;
+  let first = null;
+  for (const key of ['id', 'dob', 'email', 'pass', 'confirm']) {
+    const msg = checks[key](su[key].value);
+    markField(key, msg);
+    if (msg && !first) first = su[key];
+  }
+  if (first) {
+    shake($('#signupInner'));
+    first.focus();
+    say('Some details need fixing.');
+    return;
+  }
+  const btn = signupForm.querySelector('.btn'), year = Number(su.id.value.slice(0, 4));
+  if (year >= 2019 && year <= 2026) { // prototype rule: the Registrar list holds the 2019-2026 intakes
+    await working(btn, 'Checking your details with the Registrar', 900);
+    showSuccess();
+    return;
+  }
+  btn.disabled = true;
+  btn.classList.add('is-loading');
+  say('Checking your details with the Registrar');
+  await wait(900);
+  resetBtn(btn);
+  markField('id', 'Not on the enrollment list');
+  notEnrolled(su.id.value);
+  shake($('#signupInner'));
+  su.id.focus();
+});
+function notEnrolled(id) {
+  const box = $('#signupAlert');
+  $('.note', signupForm).hidden = !!id;
+  box.hidden = !id;
+  if (!id) return;
+  $('[data-id]', box).textContent = id;
+  if (!reduced()) animate(box, { opacity: [0, 1], y: [-6, 0] }, { duration: 0.35, ease: EASE });
+}
+su.id.addEventListener('input', () => notEnrolled(''));
+function showSuccess() {
+  const inner = $('#signupInner'), done = $('#signupSuccess');
+  const card = $('.card', views.signup).getBoundingClientRect();
+  done.hidden = false;
+  inner.inert = true;
+  inner.setAttribute('aria-hidden', 'true');
+  if (reduced()) {
+    inner.style.visibility = 'hidden';
+  } else {
+    animate(inner, { opacity: [1, 0], scale: [1, 0.98] }, { duration: 0.25, ease: EASE_IN }).finished.then(() => { inner.style.visibility = 'hidden'; });
+    animate(done, { opacity: [0, 1], y: [12, 0] }, { duration: 0.6, delay: 0.18, ease: EASE });
+    Scene.burst(card.left + card.width / 2, card.top + card.height * 0.34);
+  }
+  say('Your account is active.');
+  $('h2', done).focus({ preventScroll: true });
+}
+function resetSignup() {
+  const inner = $('#signupInner'), done = $('#signupSuccess');
+  done.hidden = true;
+  inner.inert = false;
+  inner.removeAttribute('aria-hidden');
+  inner.style.visibility = '';
+  clean([inner, done]);
+  resetBtn($('#signupForm .btn'));
+  notEnrolled('');
+}
+
+const sideNav = $('#sideNav');
+const pill = $('.nav-hover', sideNav);
+let pillOn = false;
+function movePill(item) {
+  if (!item || item.classList.contains('is-active')) {
+    pill.classList.remove('show');
+    pillOn = false;
+    return;
+  }
+  const y = item.offsetTop;
+  pill.style.height = `${item.offsetHeight}px`;
+  if (!pillOn || reduced()) animate(pill, { y }, { duration: 0 });
+  else animate(pill, { y }, { type: 'spring', visualDuration: 0.3, bounce: 0.12 });
+  pill.classList.add('show');
+  pillOn = true;
+}
+sideNav.addEventListener('pointerover', e => movePill(e.target.closest('.nav-item')));
+sideNav.addEventListener('pointerleave', () => movePill(null));
+sideNav.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) movePill(e.target.closest('.nav-item')); });
+sideNav.addEventListener('focusout', () => movePill(null));
+
+let pointEl = null, pointRaf = 0, px = 0, py = 0;
+document.addEventListener('pointermove', e => {
+  const el = e.target.closest ? e.target.closest('.spot, .kpi') : null;
+  if (!el) return;
+  pointEl = el; px = e.clientX; py = e.clientY;
+  if (pointRaf) return;
+  pointRaf = requestAnimationFrame(() => {
+    pointRaf = 0;
+    const r = pointEl.getBoundingClientRect();
+    const x = px - r.left, y = py - r.top;
+    if (pointEl.classList.contains('spot')) {
+      pointEl.style.setProperty('--mx', `${x}px`);
+      pointEl.style.setProperty('--my', `${y}px`);
+    } else if (!reduced()) {
+      pointEl.style.setProperty('--gx', `${((x / r.width - 0.5) * 18).toFixed(1)}px`);
+      pointEl.style.setProperty('--gy', `${((y / r.height - 0.5) * 14).toFixed(1)}px`);
+    }
+  });
+}, { passive: true });
+
+// Offline state (spec E30): every page keeps showing its last data and says so
+const offlineBar = $('#offlineBar');
+const paintOnline = () => {
+  offlineBar.hidden = navigator.onLine;
+  if (!navigator.onLine) $('span', offlineBar).textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+};
+addEventListener('offline', paintOnline);
+addEventListener('online', () => { paintOnline(); toast('Back online. Everything is up to date.'); });
+paintOnline();
+
+// Device preview (desktop only): Tablet / Phone show this same prototype in an 834 or 390 px frame, so the real breakpoints apply
+const DEVICES = { tablet: [834, 1112, 30], phone: [390, 844, 46] };
+const devSwitch = cls => `<div class="dev-switch ${cls}" role="group" aria-label="Preview size">${['desktop', 'tablet', 'phone'].map(d =>
+  `<button type="button" data-dev="${d}" aria-pressed="${d === 'desktop'}">${d[0].toUpperCase() + d.slice(1)}</button>`).join('')}</div>`;
+$$('[data-theme-toggle]').forEach(t => t.insertAdjacentHTML('beforebegin', devSwitch('in-bar')));
+document.body.insertAdjacentHTML('beforeend', `<div class="dev-stage" hidden><div class="dev-head">${devSwitch('')}<span class="dev-size"></span></div><div class="dev-frame"><div class="dev-device"><iframe></iframe></div></div></div>`);
+const devStage = $('.dev-stage'), devDevice = $('.dev-device'), devIframe = $('iframe', devStage);
+function setDevice(d) {
+  $$('.dev-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dev === d)));
+  const open = d !== 'desktop';
+  if (!open && !devStage.hidden) {
+    let h = ''; try { h = devIframe.contentWindow.location.hash; } catch {} // come back on the page the preview was showing
+    devIframe.removeAttribute('srcdoc');
+    if (h && h !== location.hash) location.hash = h;
+  }
+  for (const el of document.body.children) if (el !== devStage) el.inert = open;
+  devStage.hidden = !open;
+  if (!open) return;
+  const [w, h, r] = DEVICES[d], s = Math.min(1, (innerWidth - 48) / (w + 20), (innerHeight - 90) / (h + 20));
+  Object.assign(devIframe, { width: w, height: h, title: `CampusHub on a ${d}, ${w} by ${h}` });
+  Object.assign(devDevice.style, { transform: `scale(${s})`, borderRadius: r + 'px' });
+  Object.assign($('.dev-frame').style, { width: (w + 20) * s + 'px', height: (h + 20) * s + 'px' });
+  $('.dev-size').textContent = `${w} × ${h}${s < 1 ? ` · shown at ${Math.round(s * 100)}%` : ''}`;
+  if (!devIframe.hasAttribute('srcdoc')) {
+    const route = (location.hash || '#login').replace(/[^\w#/?=&.-]/g, ''); // open the preview on the page shown now
+    devIframe.srcdoc = PAGE_HTML.replace(/<head[^>]*>/, m => `${m}<script>try{history.replaceState(null,'','about:srcdoc${route}')}catch(e){}<\/script>`);
+  }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-dev]'); if (b) setDevice(b.dataset.dev); });
+addEventListener('resize', () => { const d = $('.dev-stage [aria-pressed="true"]').dataset.dev; if (!devStage.hidden) setDevice(d); });
+
+const avatarBtn = $('#avatarBtn'), menu = $('#avatarMenu');
+function closeMenus() {
+  menu.classList.remove('open');
+  avatarBtn.setAttribute('aria-expanded', 'false');
+}
+avatarBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  const open = !menu.classList.contains('open');
+  menu.classList.toggle('open', open);
+  avatarBtn.setAttribute('aria-expanded', String(open));
+  if (open) $('button', menu).focus({ preventScroll: true });
+});
+
+const cam = $('#cam');
+const camModal = $('#camModal');
+let camClone = null, camOpener = null;
+inView(cam, () => {
+  cam.classList.add('is-onscreen');
+  return () => cam.classList.remove('is-onscreen');
+}, { amount: 0.1 });
+function togglePause() {
+  const paused = !cam.classList.contains('is-paused');
+  for (const c of [cam, camClone]) {
+    if (!c) continue;
+    c.classList.toggle('is-paused', paused);
+    const b = $('[data-cam-pause]', c);
+    b.setAttribute('aria-pressed', String(paused));
+    b.setAttribute('aria-label', paused ? 'Resume live view' : 'Pause live view');
+  }
+  say(paused ? 'Live view paused' : 'Live view resumed');
+}
+function openCam(opener) {
+  if (camClone) return;
+  camOpener = opener;
+  const stage = $('.modal-stage', camModal);
+  const r = cam.getBoundingClientRect();
+  camClone = cam.cloneNode(true);
+  camClone.removeAttribute('id');
+  camClone.classList.add('is-onscreen');
+  const fs = $('[data-cam-open]', camClone);
+  fs.removeAttribute('data-cam-open');
+  fs.setAttribute('data-cam-close', '');
+  fs.setAttribute('aria-label', 'Close live view');
+  stage.appendChild(camClone);
+  camModal.hidden = false;
+  views.dashboard.inert = true;
+  const r2 = camClone.getBoundingClientRect();
+  cam.style.visibility = 'hidden';
+  if (!reduced()) {
+    animate(camClone, { transform: [`translate(${r.left - r2.left}px, ${r.top - r2.top}px) scale(${r.width / r2.width})`, 'translate(0px, 0px) scale(1)'] }, { duration: 0.55, ease: EASE_IO });
+    animate($('.modal-scrim', camModal), { opacity: [0, 1] }, { duration: 0.35, ease: EASE });
+    animate($('.modal-close', camModal), { opacity: [0, 1] }, { duration: 0.25, delay: 0.35 });
+  }
+  $('.modal-close', camModal).focus({ preventScroll: true });
+}
+async function closeCam(instant = false) {
+  if (!camClone) return;
+  const clone = camClone;
+  camClone = null;
+  if (!instant && !reduced()) {
+    const r = cam.getBoundingClientRect(), r2 = clone.getBoundingClientRect();
+    animate($('.modal-scrim', camModal), { opacity: [1, 0] }, { duration: 0.3, ease: EASE_IN });
+    animate($('.modal-close', camModal), { opacity: [1, 0] }, { duration: 0.15 });
+    await animate(clone, { transform: ['translate(0px, 0px) scale(1)', `translate(${r.left - r2.left}px, ${r.top - r2.top}px) scale(${r.width / r2.width})`] }, { duration: 0.42, ease: EASE_IO }).finished;
+  }
+  clone.remove();
+  camModal.hidden = true;
+  cam.style.visibility = '';
+  clean([$('.modal-scrim', camModal), $('.modal-close', camModal)]);
+  views.dashboard.inert = viewOf(current) !== 'dashboard';
+  if (camOpener && !instant) camOpener.focus({ preventScroll: true });
+}
+
+function scrollToSection(key) {
+  const D = views.dashboard;
+  const behavior = reduced() ? 'auto' : 'smooth';
+  if (key === 'top') { D.scrollTo({ top: 0, behavior }); return; }
+  const target = { classes: $('#classesPanel'), cashier: $('#cashierPanel'), announcements: $('#annSection') }[key];
+  if (!target) return;
+  const y = target.getBoundingClientRect().top - D.getBoundingClientRect().top + D.scrollTop - 92;
+  D.scrollTo({ top: Math.max(0, y), behavior });
+  const lit = key === 'announcements' ? $$('.ann', D) : [target];
+  setTimeout(() => {
+    for (const el of lit) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  }, reduced() ? 0 : 380);
+}
+
+function syncToggles(mode) {
+  for (const t of $$('[data-theme-toggle]')) {
+    t.setAttribute('aria-pressed', String(mode === 'dark'));
+    t.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+}
+async function toggleTheme(btn) {
+  const next = document.body.dataset.mode === 'dark' ? 'light' : 'dark';
+  const apply = () => {
+    if (next === 'dark') document.body.dataset.mode = 'dark'; else delete document.body.dataset.mode;
+    syncToggles(next);
+    Scene.setMode(next === 'dark');
+    try { localStorage.setItem('campushub-mode', next); } catch (e) {}
+  };
+  if (!document.startViewTransition || reduced()) { apply(); return; }
+  const r = btn.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const vt = document.startViewTransition(apply);
+  try {
+    await vt.ready;
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+    );
+  } catch (e) {}
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.me')) closeMenus();
+  const t = e.target.closest('a[href^="#"], button');
+  if (!t) return;
+  if (t.matches('[data-theme-toggle]')) { toggleTheme(t); return; }
+  if (t.classList.contains('reveal')) {
+    const input = document.getElementById(t.getAttribute('aria-controls'));
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    t.textContent = show ? 'Hide' : 'Show';
+    t.setAttribute('aria-pressed', String(show));
+    return;
+  }
+  if (t.matches('[data-cam-pause]')) { togglePause(); return; }
+  if (t.matches('[data-cam-open]')) { openCam(t); return; }
+  if (t.matches('[data-cam-close]')) { closeCam(); return; }
+  if (t.dataset.toast) {
+    e.preventDefault();
+    closeMenus();
+    toast(`${t.dataset.toast} isn't in this prototype yet.`);
+    return;
+  }
+  if (t.dataset.scroll) { scrollToSection(t.dataset.scroll); return; }
+  const target = t.dataset.go || (t.getAttribute('href') || '').slice(1);
+  if (isRoute(target)) {
+    e.preventDefault();
+    closeMenus();
+    go(target);
+  }
+});
+$('.modal-scrim', camModal).addEventListener('click', () => closeCam());
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (camClone) { closeCam(); return; }
+  if (menu.classList.contains('open')) { closeMenus(); avatarBtn.focus(); }
+});
+
+// ---- Pages: roles, page swap and the helper object every page module gets (CONTRACT.md) ----
+const ROLE = { student: ['Alex Morgan', 'ID 2024-10892', 'AM'], admin: ['Maria Santos', 'STAFF-0217', 'MS'] };
+const CTX = ['1st Semester 2026', 'Undergrad · Computer Engineering'];
+function setRole(role) {
+  if (document.body.dataset.role === role) return;
+  document.body.dataset.role = role;
+  const [name, id, ini] = ROLE[role];
+  $('#whoName').textContent = name;
+  $('#whoId').textContent = id;
+  $('#whoInitials').textContent = ini;
+  avatarBtn.setAttribute('aria-label', `Account menu for ${name}`);
+}
+function showPage(id) {
+  for (const k in pages) if (k === 'dashboard' || APP.has(k)) pages[k].el.hidden = k !== id;
+  page = id;
+  const mod = pages[id].mod;
+  setRole(id.startsWith('admin') ? 'admin' : id === 'queue' ? document.body.dataset.role || 'student' : 'student');
+  const [t, p] = (mod && mod.ctx) || CTX;
+  $('#ctxTitle').textContent = t;
+  $('#ctxPill').textContent = p;
+  for (const b of $$('.nav-item[data-go]', sideNav)) {
+    const on = b.dataset.go === id && !b.dataset.alt;
+    b.classList.toggle('is-active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  }
+}
+function enterPage(id, base = 0) {
+  if (id === 'dashboard') { enterView('dashboard', { base }); return; }
+  const { mod, el } = pages[id];
+  clean([el]);
+  for (const s of $$('.seg', el)) if (s._seg) s._seg.refresh();
+  rise($$(':scope > *', el), { delay: base, duration: 0.8, each: 0.06 });
+  mod.enter?.(el, ch, base);
+}
+async function pageSwap(to) {
+  const from = page, A = pages[from].el;
+  closeMenus();
+  await closeCam(true);
+  cancelPending('dashboard');
+  if (reduced()) await animate(A, { opacity: [1, 0] }, { duration: 0.12 }).finished;
+  else await leave([A], { duration: 0.25, y: -8 });
+  if (pages[from].mod) pages[from].mod.leave?.(A, ch);
+  showPage(to);
+  clean([A]);
+  views.dashboard.scrollTop = 0;
+  if (reduced()) animate(pages[to].el, { opacity: [0, 1] }, { duration: 0.15 });
+  enterPage(to);
+}
+function seg(el, onChange) {
+  let pillEl = $('.seg-pill', el);
+  if (!pillEl) { pillEl = document.createElement('span'); pillEl.className = 'seg-pill'; pillEl.setAttribute('aria-hidden', 'true'); el.prepend(pillEl); }
+  const tabs = $$('button', el);
+  const place = (b, instant) => {
+    if (!b || !b.offsetWidth) return;
+    animate(pillEl, { x: b.offsetLeft, width: b.offsetWidth }, instant || reduced() ? { duration: 0 } : { type: 'spring', visualDuration: 0.3, bounce: 0.12 });
+  };
+  const sel = () => tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0];
+  const select = (b, fire = true) => {
+    if (!b) return;
+    for (const t of tabs) { const on = t === b; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; }
+    place(b, !fire);
+    if (fire && onChange) onChange(b.dataset.value, b);
+  };
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (b && tabs.includes(b) && b !== sel()) select(b); });
+  el.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    e.preventDefault();
+    const b = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    b.focus();
+    select(b);
+  });
+  const api = { select: v => select(tabs.find(t => t.dataset.value === v)), refresh: () => place(sel(), true) };
+  el._seg = api;
+  select(sel(), false);
+  return api;
+}
+async function swap(box, html, { each = 0.04, y = 8 } = {}) {
+  const old = Array.from(box.children);
+  if (old.length && !reduced()) await animate(old, { opacity: 0 }, { duration: 0.15, ease: EASE_IN }).finished;
+  box.innerHTML = html;
+  if (reduced()) return;
+  const kids = Array.from(box.children).slice(0, 12);
+  hide(kids, y);
+  await rise(kids, { duration: 0.45, y, each });
+}
+function countUp(el, n, { delay = 0, duration = 0.9, fmt = v => String(Math.round(v)) } = {}) {
+  if (!el) return;
+  if (reduced()) { el.textContent = fmt(n); return; }
+  el.textContent = fmt(0);
+  animate(0, n, { duration, delay, ease: EASE, onUpdate: v => { el.textContent = fmt(v); } });
+}
+function flash(el) { if (!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+function toggle(sw) { const on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', String(on)); return on; }
+const ch = {
+  D: window.CH_DATA, animate, inView, $, $$, wait, reduced, travel, EASE, EASE_IN, EASE_IO,
+  BTN_STATE: '<span class="btn-state" aria-hidden="true"><span class="spinner"></span><svg class="done" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>',
+  rise, leave, hide, clean, say, toast, shake, working, resetBtn, countUp, flash, toggle, seg, swap,
+  stagger: (els, o = {}) => rise(els, { duration: 0.7, each: 0.07, ...o }),
+  reveal: (observed, els, o) => reveal((observed.closest('.view') || views.dashboard).dataset.view, observed, els, o),
+  go: r => go(r),
+  route: () => current,
+  arg: () => location.hash.slice(1).split(/[/?]/)[1] || ''
+};
+window.CH = ch;
+async function loadPages() {
+  const main = $('.dash-main', views.dashboard);
+  await Promise.all(PAGE_IDS.map(async id => {
+    try {
+      const mod = (await import(`./pages/${id}.js`)).default;
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = `pages/${id}.css`;
+      document.head.appendChild(css);
+      const el = document.createElement('main');
+      el.setAttribute('aria-label', mod.title);
+      el.innerHTML = mod.render(ch.D, ch);
+      if (mod.kind === 'auth') {
+        el.id = `view-${id}`;
+        el.className = 'view';
+        el.dataset.view = id;
+        views.dashboard.before(el);
+        views[id] = el;
+        pending[id] = [];
+      } else {
+        el.className = 'page';
+        el.dataset.page = id;
+        el.hidden = true;
+        main.appendChild(el);
+        APP.add(id);
+      }
+      pages[id] = { mod, el };
+      mod.mount?.(el, ch);
+    } catch (err) { console.error(`CampusHub: page "${id}" failed to load`, err); }
+  }));
+}
+
+syncToggles(document.body.dataset.mode === 'dark' ? 'dark' : 'light');
+Scene.init();
+paintStrength();
+paintConfirm();
+su.email.closest('.input').classList.toggle('is-valid', !checks.email(su.email.value));
+loadPages().then(() => go(viewFromHash(), { push: false }));
+</script>
+
+</body></html>
