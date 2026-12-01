@@ -2198,7 +2198,7 @@ Scene.init();
 paintStrength();
 paintConfirm();
 su.email.closest('.input').classList.toggle('is-valid', !checks.email(su.email.value));
-loadPages();
+loadPages().then(() => import('./map3d.js').catch(() => {}));
 go(viewFromHash(), { push: false });
 </script>
 
