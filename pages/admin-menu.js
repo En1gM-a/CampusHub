@@ -282,16 +282,19 @@ export default {
     const evs = ch.$$('.adme-ev, .adme-caught', root);
     ch.hide(evs, 8);
     ch.stagger(evs, { delay: t + 0.1, each: 0.06, duration: 0.5, y: 8 });
+    clearTimeout(this._t1); clearTimeout(this._t2);
     if (ch.arg() === 'create') {
       const form = ch.$('.adme-form', root);
-      setTimeout(() => {
+      this._t1 = setTimeout(() => {
+        if (root.hidden) return;
         form.scrollIntoView({ block: 'center', behavior: ch.reduced() ? 'auto' : 'smooth' });
-        setTimeout(() => { ch.flash(form); ch.$('#adme-title', root).focus({ preventScroll: true }); }, ch.reduced() ? 0 : 450);
+        this._t2 = setTimeout(() => { if (!root.hidden) { ch.flash(form); ch.$('#adme-title', root).focus({ preventScroll: true }); } }, ch.reduced() ? 0 : 450);
       }, (base + 0.5) * 1000);
     }
   },
 
   leave(root, ch) {
+    clearTimeout(this._t1); clearTimeout(this._t2);
     busy = false;
     for (const el of ch.$$('.adme-ev-rej', root)) el.hidden = true;
   }

@@ -168,14 +168,16 @@ ${kpi('queue', 'glow-announcements', 't-gold', 'kpi-megaphone', 'A-118', 'Cashie
     const counts = ch.$$('b[data-count]', root);
     counts.forEach((b, i) => ch.countUp(b, +b.dataset.count, { delay: base + 0.4 + i * 0.07, duration: 0.9 }));
     const roll = ch.$('.adm-roll', root);
-    if (!ch.reduced()) {
-      const code = roll.textContent;
+    const code = roll.dataset.code || (roll.dataset.code = roll.textContent.trim());
+    if (ch.reduced()) {
+      roll.textContent = code;
+    } else {
       roll.textContent = '';
       const chars = [...code].map(c => `<span class="adm-ch" style="display:inline-block">${c}</span>`).join('');
       roll.innerHTML = chars;
       const cs = ch.$$('.adm-ch', roll);
       cs.forEach(c => { c.style.opacity = 0; });
-      ch.animate(cs, { opacity: [0, 1], y: [18, 0] }, { duration: 0.6, delay: (i) => base + 0.5 + i * 0.05, ease: ch.EASE }).finished.then(() => { roll.textContent = code; });
+      ch.animate(cs, { opacity: [0, 1], y: [18, 0] }, { duration: 0.6, delay: (i) => base + 0.5 + i * 0.05, ease: ch.EASE }).finished.catch(() => {}).then(() => { roll.textContent = code; });
     }
     const rows = ch.$$('.adm-row', root);
     ch.hide(rows, 8);

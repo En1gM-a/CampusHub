@@ -224,6 +224,7 @@ export default {
 
   enter(root, ch, base) {
     const t = base + 0.3;
+    ch.clean(ch.$$('.que-cnum, .que-tvnum, .que-tvnext span, .que-tnum, .que-ahead', root));
     ch.$('.cam', root).classList.add('is-onscreen');
     clearInterval(timer);
     timer = setInterval(() => tick && tick(), 12000);

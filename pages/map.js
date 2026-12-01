@@ -251,8 +251,14 @@ ${mine.length ? `<div class="map-mine">${mine.map(c => { const s = D.subjects[c.
   },
 
   enter(root, ch, base) {
+    const gen = (this._gen = (this._gen || 0) + 1);
+    clearTimeout(this._deepTimer);
     // the 3D map (map3d.js) is loaded on first visit and disposed when the page closes
-    const load3d = () => import('../map3d.js').then(m => m.mountMap(root.querySelector('#mapStage'), root, ch)).catch(err => {
+    const load3d = () => import('../map3d.js').then(m => {
+      if (this._gen !== gen || root.hidden) return null;
+      return m.mountMap(root.querySelector('#mapStage'), root, ch);
+    }).catch(err => {
+      if (this._gen !== gen || root.hidden) return null;
       console.error('CampusHub: 3D map failed', err);
       const st = root.querySelector('#mapStage');
       st.innerHTML = '<div class="map-fail" role="status"><b>The 3D map couldn’t start</b><span>This browser has WebGL turned off or unavailable. Search still finds every building, office and room.</span><button class="btn sm ghost" type="button">Try again</button></div>';
@@ -265,12 +271,13 @@ ${mine.length ? `<div class="map-mine">${mine.map(c => { const s = D.subjects[c.
     const fill = root.querySelector('.map-meter i'), nEl = root.querySelector('#mapN');
     const groups = [$$('.map-chips .chip'), $$('.map-today > *'), $$('.map-sup-row')];
     const stage = root.querySelector('#mapStage');
+    ch.clean([stage]);
     if (!ch.reduced()) {
       groups.forEach(g => ch.hide(g, 8));
       ch.hide([stage], 0);
       fill.style.transform = 'scaleX(0)';
       ch.stagger(groups[0], { delay: base + 0.25, each: 0.05, duration: 0.5, y: 8 });
-      ch.animate(stage, { opacity: [0, 1], scale: [1.02, 1] }, { duration: 0.7, delay: base + 0.3, ease: ch.EASE });
+      ch.animate(stage, { opacity: [0, 1], scale: [1.02, 1] }, { duration: 0.7, delay: base + 0.3, ease: ch.EASE }).finished.catch(() => {}).then(() => requestAnimationFrame(() => ch.clean([stage])));
       ch.stagger(groups[1], { delay: base + 0.55, each: 0.06, duration: 0.5, y: 8 });
       ch.stagger(groups[2], { delay: base + 0.4, each: 0.05, duration: 0.5, y: 8 });
       ch.animate(fill, { transform: ['scaleX(0)', `scaleX(${n / D.supplies.length})`] }, { duration: 1, delay: base + 0.6, ease: ch.EASE });
@@ -285,7 +292,8 @@ ${mine.length ? `<div class="map-mine">${mine.map(c => { const s = D.subjects[c.
     if (q) {
       const input = root.querySelector('#mapSearch'), id = q.toLowerCase();
       const b = D.buildings.find(x => x.id === id), o = D.offices.find(x => x.id === id);
-      setTimeout(() => {
+      this._deepTimer = setTimeout(() => {
+        if (this._gen !== gen || root.hidden) return;
         if (b) { root.querySelector('#mapSearch').value = ''; this._api.select(b.id, {}); }
         else if (o) this._api.select(o.building, { floor: 'G', hit: o.short });
         else {
@@ -299,6 +307,8 @@ ${mine.length ? `<div class="map-mine">${mine.map(c => { const s = D.subjects[c.
   },
 
   leave(root, ch) {
+    this._gen = (this._gen || 0) + 1;
+    clearTimeout(this._deepTimer);
     const box = root.querySelector('#mapSuggest'); if (box) box.hidden = true;
     this._api?.close(true);
     if (this._m3) { this._m3.then(dispose => dispose && dispose()); this._m3 = null; }

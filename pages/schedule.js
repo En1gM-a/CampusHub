@@ -130,6 +130,9 @@ const dayListHtml = () => {
   return html || '<div class="empty"><strong>Nothing scheduled</strong><span>No classes, deadlines or events.</span></div>';
 };
 
+const defaultView = () => (matchMedia('(max-width: 560px)').matches ? 'today' : 'week');
+const cleanAfter = (el, ch) => requestAnimationFrame(() => ch.clean([el]));
+
 // ---------- motion ----------
 function animateWeek(body, ch, base) {
   if (ch.reduced()) return;
@@ -139,10 +142,10 @@ function animateWeek(body, ch, base) {
   if (line) line.style.opacity = '0';
   days.forEach((d, i) => {
     const delay = base + i * 0.07;
-    ch.animate(d, { opacity: [0, 1] }, { duration: 0.45, delay, ease: ch.EASE }).finished.then(() => ch.clean([d]));
-    blocks[i].forEach((b, j) => ch.animate(b, { opacity: [0, 1], scaleY: [0.9, 1] }, { duration: 0.5, delay: delay + 0.15 + j * 0.05, ease: ch.EASE }).finished.then(() => ch.clean([b])));
+    ch.animate(d, { opacity: [0, 1] }, { duration: 0.45, delay, ease: ch.EASE }).finished.catch(() => {}).then(() => cleanAfter(d, ch));
+    blocks[i].forEach((b, j) => ch.animate(b, { opacity: [0, 1], scaleY: [0.9, 1] }, { duration: 0.5, delay: delay + 0.15 + j * 0.05, ease: ch.EASE }).finished.catch(() => {}).then(() => cleanAfter(b, ch)));
   });
-  if (line) ch.animate(line, { opacity: [0, 1], scaleX: [0, 1] }, { duration: 0.6, delay: base + 0.6, ease: ch.EASE }).finished.then(() => ch.clean([line]));
+  if (line) ch.animate(line, { opacity: [0, 1], scaleX: [0, 1] }, { duration: 0.6, delay: base + 0.6, ease: ch.EASE }).finished.catch(() => {}).then(() => cleanAfter(line, ch));
 }
 
 function animateBody(body, ch, base) {
@@ -159,9 +162,9 @@ function paintChrome(root, ch, { label = true } = {}) {
   const lab = ch.$('.sch-range', root), txt = labelText();
   if (!label || lab.textContent === txt) { lab.textContent = txt; return; }
   if (ch.reduced()) { lab.textContent = txt; return; }
-  ch.animate(lab, { opacity: [1, 0] }, { duration: 0.12, ease: ch.EASE_IN }).finished.then(() => {
+  ch.animate(lab, { opacity: [1, 0] }, { duration: 0.12, ease: ch.EASE_IN }).finished.catch(() => {}).then(() => {
     lab.textContent = txt;
-    ch.animate(lab, { opacity: [0, 1], y: [4, 0] }, { duration: 0.3, ease: ch.EASE }).finished.then(() => ch.clean([lab]));
+    ch.animate(lab, { opacity: [0, 1], y: [4, 0] }, { duration: 0.3, ease: ch.EASE }).finished.catch(() => {}).then(() => cleanAfter(lab, ch));
   });
 }
 
@@ -179,16 +182,16 @@ async function paint(root, ch, kind, dir = 1) {
   const html = bodyHtml();
   if (ch.reduced()) {
     body.innerHTML = html; panel.hidden = S.view !== 'month'; if (S.view === 'month') fillDay(root, ch, false);
-    ch.animate(body, { opacity: [0, 1] }, { duration: 0.1 }).finished.then(() => ch.clean([body]));
+    ch.animate(body, { opacity: [0, 1] }, { duration: 0.1 }).finished.catch(() => {}).then(() => cleanAfter(body, ch));
     return;
   }
-  if (kind === 'tab') await ch.animate(body, { opacity: [1, 0] }, { duration: 0.2, ease: ch.EASE_IN }).finished;
-  if (tok !== S.tok) return;
+  if (kind === 'tab') await ch.animate(body, { opacity: [1, 0] }, { duration: 0.2, ease: ch.EASE_IN }).finished.catch(() => {});
+  if (tok !== S.tok) { cleanAfter(body, ch); return; }
   body.innerHTML = html;
   panel.hidden = S.view !== 'month';
   if (S.view === 'month') { fillDay(root, ch, false); if (!wasMonth) { const items = Array.from(ch.$('.sch-day-list', root).children); ch.hide(items, 8); ch.rise(items, { delay: 0.25, duration: 0.45, y: 8, each: 0.05 }); ch.rise([panel], { duration: 0.45, y: 8 }); } }
   const kf = kind === 'tab' ? { opacity: [0, 1], y: [8, 0] } : { opacity: [0, 1], x: [dir * 16, 0] };
-  ch.animate(body, kf, { duration: kind === 'tab' ? 0.45 : 0.35, ease: ch.EASE }).finished.then(() => ch.clean([body]));
+  ch.animate(body, kf, { duration: kind === 'tab' ? 0.45 : 0.35, ease: ch.EASE }).finished.catch(() => {}).then(() => cleanAfter(body, ch));
   if (kind === 'tab') animateBody(body, ch, 0.1);
 }
 
@@ -199,18 +202,19 @@ export default {
   ctx: ['1st Semester 2026', 'Undergrad · Computer Engineering'],
 
   render(D, ch) {
-    S.D = D; S.view = 'week'; S.cursor = todayDate(); S.sel = ymd(S.cursor);
+    S.D = D; S.view = defaultView(); S.cursor = todayDate(); S.sel = ymd(S.cursor);
     const units = Object.values(D.subjects).reduce((t, s) => t + s.units, 0);
-    return `<header class="page-head"><div><p class="kicker">Week view · ${esc(D.term.name)}</p><h1 tabindex="-1">Schedule &amp; Calendar</h1><p class="sub">Your classes, exams and school deadlines in one place.</p></div>
+    const viewLabel = { today: 'Day view', week: 'Week view', month: 'Month view' }[S.view];
+    return `<header class="page-head"><div><p class="kicker">${viewLabel} · ${esc(D.term.name)}</p><h1 tabindex="-1">Schedule &amp; Calendar</h1><p class="sub">Your classes, exams and school deadlines in one place.</p></div>
       <div class="page-actions"><span class="chip-stat">${units} registered units</span>
         <button class="btn sm" type="button" data-act="export"><span class="btn-label"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export to Calendar</span>${ch.BTN_STATE}</button></div></header>
     <div class="split">
       <section class="panel glass sch-main" aria-label="Timetable">
         <div class="sch-toolbar">
           <div class="seg" role="tablist" aria-label="Calendar view">
-            <button type="button" role="tab" id="sch-tab-today" aria-controls="sch-panel" data-value="today" aria-selected="false">Today</button>
-            <button type="button" role="tab" id="sch-tab-week" aria-controls="sch-panel" data-value="week" aria-selected="true">Week</button>
-            <button type="button" role="tab" id="sch-tab-month" aria-controls="sch-panel" data-value="month" aria-selected="false">Month</button>
+            <button type="button" role="tab" id="sch-tab-today" aria-controls="sch-panel" data-value="today" aria-selected="${S.view === 'today'}">Today</button>
+            <button type="button" role="tab" id="sch-tab-week" aria-controls="sch-panel" data-value="week" aria-selected="${S.view === 'week'}">Week</button>
+            <button type="button" role="tab" id="sch-tab-month" aria-controls="sch-panel" data-value="month" aria-selected="${S.view === 'month'}">Month</button>
           </div>
           <div class="sch-nav">
             <button type="button" class="sch-ib" data-step="-1" aria-label="Previous"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -219,7 +223,7 @@ export default {
             <button type="button" class="sch-ib" data-step="0" aria-label="Jump to today" title="Jump to today"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg></button>
           </div>
         </div>
-        <div class="sch-body" id="sch-panel" role="tabpanel" aria-labelledby="sch-tab-week">${weekHtml()}</div>
+        <div class="sch-body" id="sch-panel" role="tabpanel" aria-labelledby="sch-tab-${S.view}">${bodyHtml()}</div>
       </section>
       <aside class="rail">
         <section class="panel glass sch-rail-panel sch-day-panel" hidden aria-live="polite"><div class="panel-head"><h2 class="sch-day-title">Selected day</h2></div><div class="sch-list sch-day-list"></div></section>
@@ -244,7 +248,6 @@ export default {
       const tabs = ch.$$('[role="tab"]', segEl), b = tabs[e.key === 'Home' ? 0 : tabs.length - 1];
       e.preventDefault(); b.focus(); S.seg.select(b.dataset.value);
     });
-    if (matchMedia('(max-width: 560px)').matches) S.seg.select('today'); // phones open on Today (Figma)
     root.addEventListener('click', async e => {
       const b = e.target.closest('[data-b]');
       if (b) { location.hash = 'map/' + b.dataset.b; return; }
@@ -283,27 +286,30 @@ export default {
   },
 
   enter(root, ch, base) {
-    // always reopen on the default Week view so the entrance plays
-    if (S.view !== 'week' || ymd(S.cursor) !== ymd(todayDate())) {
-      S.view = 'week'; S.cursor = todayDate(); S.sel = ymd(S.cursor);
-      ch.$('.sch-body', root).innerHTML = weekHtml();
+    const body = ch.$('.sch-body', root), want = defaultView();
+    ch.clean([body]);
+    if (S.view !== want || ymd(S.cursor) !== ymd(todayDate())) {
+      S.view = want; S.cursor = todayDate(); S.sel = ymd(S.cursor);
+      body.innerHTML = bodyHtml();
       ch.$('.sch-day-panel', root).hidden = true;
       paintChrome(root, ch, { label: false });
-      S.seg.select('week');
+      S.seg.select(want);
     }
     S.seg && ch.$('.seg', root)._seg.refresh();
-    animateWeek(ch.$('.sch-body', root), ch, base + 0.3);
+    animateBody(body, ch, base + 0.3);
     const items = ch.$$('.sch-upcoming > *, [data-act="full"]', root);
     ch.hide(items, 8); ch.stagger(items, { delay: base + 0.35, each: 0.06, duration: 0.6, y: 8 });
   },
 
   leave(root, ch) {
     S.tok++;
-    S.view = 'week'; S.cursor = todayDate(); S.sel = ymd(S.cursor);
-    ch.$('.sch-body', root).innerHTML = weekHtml();
+    const body = ch.$('.sch-body', root), want = defaultView();
+    S.view = want; S.cursor = todayDate(); S.sel = ymd(S.cursor);
+    body.innerHTML = bodyHtml();
+    ch.clean([body]);
     ch.$('.sch-day-panel', root).hidden = true;
     paintChrome(root, ch, { label: false });
-    ch.$('.seg', root)._seg.select('week');
+    ch.$('.seg', root)._seg.select(want);
     ch.resetBtn(ch.$('[data-act="export"]', root));
   }
 };

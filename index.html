@@ -1,5 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>CampusHub</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>CampusHub</title><link rel="icon" type="image/svg+xml" href="assets/logo-cap-27.svg"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -936,33 +935,52 @@ const travel = () => (mqPhone.matches ? 8 : 12);
 const views = { login: $('#view-login'), signup: $('#view-signup'), dashboard: $('#view-dashboard') };
 // Routes besides login/signup/dashboard live in pages/<id>.js (see CONTRACT.md). App pages render inside the dashboard shell.
 const PAGE_IDS = ['schedule', 'menu', 'map', 'queue', 'profile', 'forgot', 'admin', 'admin-menu'];
-const APP = new Set(['dashboard']);
+const AUTH_PAGES = new Set(['forgot']);
+const APP = new Set(['dashboard', ...PAGE_IDS.filter(id => !AUTH_PAGES.has(id))]);
+const KNOWN_ROUTES = new Set(['login', 'signup', ...APP, ...AUTH_PAGES]);
 const pages = { dashboard: { mod: null, el: $('#overview') } };
 let page = 'dashboard';
 const viewOf = r => (APP.has(r) ? 'dashboard' : r);
-const isRoute = r => !!views[r] || APP.has(r);
+const isRoute = r => KNOWN_ROUTES.has(r) || !!views[r];
 const authNav = $('#authNav');
 const announcer = $('#announcer');
 
+const nextFrame = () => new Promise(r => {
+  let done = false;
+  const fin = () => { if (!done) { done = true; r(); } };
+  requestAnimationFrame(fin);
+  setTimeout(fin, 50);
+});
 function clean(els) {
   for (const el of els) if (el) { el.style.opacity = ''; el.style.transform = ''; }
 }
 function hide(els, y = travel()) {
-  for (const el of els) if (el) { el.style.opacity = '0'; el.style.transform = `translateY(${y}px)`; }
+  for (const el of els) if (el) {
+    el._animGen = (el._animGen || 0) + 1;
+    el.style.opacity = '0';
+    el.style.transform = `translateY(${y}px)`;
+  }
 }
 function rise(els, { delay = 0, duration = 1, y = travel(), each = 0 } = {}) {
   const list = els.filter(Boolean);
   if (!list.length) return Promise.resolve();
   if (reduced()) { clean(list); return Promise.resolve(); }
   const step = mqPhone.matches ? 0 : each;
-  return Promise.all(list.map((el, i) =>
-    animate(el, { opacity: [0, 1], y: [y, 0] }, { duration, delay: delay + i * step, ease: EASE }).finished.then(() => clean([el]))
-  ));
+  return Promise.all(list.map((el, i) => {
+    const gen = (el._animGen = (el._animGen || 0) + 1);
+    return animate(el, { opacity: [0, 1], y: [y, 0] }, { duration, delay: delay + i * step, ease: EASE })
+      .finished.catch(() => {})
+      .then(nextFrame)
+      .then(() => { if (el._animGen === gen) clean([el]); });
+  }));
 }
 function leave(els, { duration = 0.32, y = -8 } = {}) {
   const list = els.filter(Boolean);
+  for (const el of list) el._animGen = (el._animGen || 0) + 1;
   if (reduced()) { for (const el of list) el.style.opacity = '0'; return Promise.resolve(); }
-  return Promise.all(list.map(el => animate(el, { opacity: [1, 0], y: [0, y] }, { duration, ease: EASE_IN }).finished));
+  return Promise.all(list.map(el =>
+    animate(el, { opacity: [1, 0], y: [0, y] }, { duration, ease: EASE_IN }).finished.catch(() => {})
+  )).then(nextFrame);
 }
 function say(msg) {
   announcer.textContent = '';
@@ -1297,16 +1315,20 @@ function dashGroups(D) {
 }
 function enterView(name, { hero = true, card = true, base = 0 } = {}) {
   const v = views[name];
+  if (!v) return;
   if (name === 'dashboard' && page !== 'dashboard') { enterPage(page, base); return; }
   if (pages[name] && pages[name].mod) pages[name].mod.enter?.(v, ch, base);
-  if (hero) rise($$('[data-hero] > *', v), { delay: base, duration: 0.8 });
   if (name === 'dashboard') {
-    reveal(name, $('.kpis', v), $$('.kpi', v), { base, onReveal: countUps });
+    const O = pages.dashboard.el;
+    clean([O]);
+    if (hero) rise($$('[data-hero] > *', O), { delay: base, duration: 0.8 });
+    reveal(name, $('.kpis', O), $$('.kpi', O), { base, onReveal: countUps });
     reveal(name, $('#classesPanel'), [$('#classesPanel')], { base, onReveal: fillProgress });
     reveal(name, $('#cashierPanel'), [$('#cashierPanel')], { base });
-    reveal(name, $('#annSection'), [$('.ann-head', v), ...$$('.ann', v)], { base });
+    reveal(name, $('#annSection'), [$('.ann-head', O), ...$$('.ann', O)], { base });
     return;
   }
+  if (hero) rise($$('[data-hero] > *', v), { delay: base, duration: 0.8 });
   const steps = $$('.step', v);
   if (steps.length) reveal(name, $('[data-steps]', v), steps, { base, each: 0.1 });
   const feats = $$('.feature', v);
@@ -1314,7 +1336,7 @@ function enterView(name, { hero = true, card = true, base = 0 } = {}) {
   if (card) reveal(name, $('.card', v), [$('.card', v)], { base });
 }
 function countUps(delay) {
-  for (const b of $$('[data-count]', views.dashboard)) {
+  for (const b of $$('[data-count]', pages.dashboard.el)) {
     const n = Number(b.dataset.count);
     if (reduced()) { b.textContent = String(n); continue; }
     b.textContent = '0';
@@ -1322,9 +1344,9 @@ function countUps(delay) {
   }
 }
 function fillProgress(delay) {
-  const bar = $('.progress i', views.dashboard);
+  const bar = $('.progress i', pages.dashboard.el);
   if (!bar || reduced()) return;
-  animate(bar, { scaleX: [0, 0.6] }, { duration: 1.2, delay: delay + 0.2, ease: EASE }).finished.then(() => clean([bar]));
+  animate(bar, { scaleX: [0, 0.6] }, { duration: 1.2, delay: delay + 0.2, ease: EASE }).finished.catch(() => {}).then(nextFrame).then(() => clean([bar]));
 }
 
 function finishLeave(from) {
@@ -1384,12 +1406,12 @@ async function authSwap(from, to) {
 }
 
 async function warpIn(from) {
-  const A = views[from], D = views.dashboard;
+  const A = views[from], D = views.dashboard, O = pages.dashboard.el;
   const card = $('.card', A);
   const chrome = [$('.sidebar', D), $('.topbar', D)];
   D.scrollTop = 0;
   for (const el of chrome) el.style.opacity = '0';
-  hide(page === 'dashboard' ? [...$$('[data-hero] > *', D), ...$$('.kpi, .panel, .ann, .ann-head', D)] : [pages[page].el]);
+  hide(page === 'dashboard' ? [...$$('[data-hero] > *', O), ...$$('.kpi, .panel, .ann, .ann-head', O)] : [pages[page].el]);
   setActive(from, 'dashboard');
   document.body.dataset.view = 'dashboard';
   setNav('dashboard');
@@ -1400,18 +1422,21 @@ async function warpIn(from) {
   leave([...$$('[data-hero] > *', A), ...$$('.step, .feature', A)], { duration: 0.35 });
   animate(card, { opacity: [1, 0], scale: [1, 1.06] }, { duration: 0.5, ease: EASE_IN });
   await wait(560);
-  for (const el of chrome) animate(el, { opacity: [0, 1] }, { duration: 0.45, ease: EASE }).finished.then(() => clean([el]));
+  for (const el of chrome) animate(el, { opacity: [0, 1] }, { duration: 0.45, ease: EASE }).finished.catch(() => {}).then(nextFrame).then(() => clean([el]));
   enterView('dashboard');
   await wait(600);
   finishLeave(from);
 }
 
 async function warpOut(to) {
-  const D = views.dashboard, B = views[to];
+  const D = views.dashboard, B = views[to], O = pages.dashboard.el;
   cancelPending('dashboard');
   closeMenus();
   await closeCam(true);
-  const parts = [$('.sidebar', D), $('.topbar', D), ...$$('[data-hero] > *', D), ...$$('.kpi, .panel, .ann, .ann-head', D), pages[page].el];
+  const content = page === 'dashboard'
+    ? [...$$('[data-hero] > *', O), ...$$('.kpi, .panel, .ann, .ann-head', O)]
+    : [pages[page].el];
+  const parts = [$('.sidebar', D), $('.topbar', D), ...content];
   leave(parts, { duration: 0.3, y: -6 });
   Scene.setView(to, 1.3);
   Scene.warp(-1);
@@ -1431,7 +1456,7 @@ async function warpOut(to) {
 
 async function crossfade(from, to) {
   const veil = $('#veil');
-  await animate(veil, { opacity: [0, 1] }, { duration: 0.15 }).finished;
+  await animate(veil, { opacity: [0, 1] }, { duration: 0.15 }).finished.catch(() => {});
   setActive(to);
   document.body.dataset.view = to;
   setNav(to, true);
@@ -1439,7 +1464,8 @@ async function crossfade(from, to) {
   Scene.setView(to, 0);
   finishLeave(from);
   if (to === 'signup') resetSignup();
-  await animate(veil, { opacity: [1, 0] }, { duration: 0.2 }).finished;
+  enterView(to);
+  await animate(veil, { opacity: [1, 0] }, { duration: 0.2 }).finished.catch(() => {});
 }
 
 function mount(to) {
@@ -1468,10 +1494,20 @@ function viewFromHash() {
 }
 async function go(to, { push = true } = {}) {
   if (!isRoute(to)) return;
-  if (busy) { queued = to; return; }
+  if (busy) { queued = { to, push }; return; }
   if (to === current) { if (APP.has(to)) views.dashboard.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); return; }
   busy = true;
   document.body.classList.add('is-busy');
+  if (PAGE_IDS.includes(to) && !pages[to]) {
+    const ok = await loadPage(to);
+    if (!ok || !pages[to]) {
+      busy = false;
+      document.body.classList.remove('is-busy');
+      toast('Could not load that page. Check your connection and try again.');
+      if (!current && to !== 'login') go('login', { push: false });
+      return;
+    }
+  }
   const from = current, fv = from && viewOf(from), tv = viewOf(to);
   current = to;
   if (push) { try { history.pushState({ view: to }, '', location.href.split('#')[0] + '#' + to); } catch (e) {} }
@@ -1492,7 +1528,7 @@ async function go(to, { push = true } = {}) {
   busy = false;
   document.body.classList.remove('is-busy');
   arrived(to, !!from);
-  if (queued && queued !== current) { const q = queued; queued = null; go(q); } else queued = null;
+  if (queued && queued.to !== current) { const q = queued; queued = null; go(q.to, { push: q.push }); } else queued = null;
 }
 addEventListener('popstate', () => go(viewFromHash(), { push: false }));
 addEventListener('hashchange', () => go(viewFromHash(), { push: false }));
@@ -2006,8 +2042,10 @@ function showPage(id) {
 function enterPage(id, base = 0) {
   if (id === 'dashboard') { enterView('dashboard', { base }); return; }
   const { mod, el } = pages[id];
-  clean([el]);
-  for (const s of $$('.seg', el)) if (s._seg) s._seg.refresh();
+  clean([el, ...$$(':scope > *, .panel, .kpi', el)]);
+  const refreshSegs = () => { for (const s of $$('.seg', el)) if (s._seg) s._seg.refresh(); };
+  refreshSegs();
+  requestAnimationFrame(refreshSegs);
   rise($$(':scope > *', el), { delay: base, duration: 0.8, each: 0.06 });
   mod.enter?.(el, ch, base);
 }
@@ -2016,14 +2054,21 @@ async function pageSwap(to) {
   closeMenus();
   await closeCam(true);
   cancelPending('dashboard');
-  if (reduced()) await animate(A, { opacity: [1, 0] }, { duration: 0.12 }).finished;
-  else await leave([A], { duration: 0.25, y: -8 });
+  if (reduced()) {
+    await animate(A, { opacity: [1, 0] }, { duration: 0.12 }).finished.catch(() => {});
+    await nextFrame();
+  } else {
+    await leave([A], { duration: 0.25, y: -8 });
+  }
   if (pages[from].mod) pages[from].mod.leave?.(A, ch);
   showPage(to);
   clean([A]);
   views.dashboard.scrollTop = 0;
-  if (reduced()) animate(pages[to].el, { opacity: [0, 1] }, { duration: 0.15 });
   enterPage(to);
+  if (reduced()) {
+    const B = pages[to].el;
+    animate(B, { opacity: [0, 1] }, { duration: 0.15 }).finished.catch(() => {}).then(nextFrame).then(() => clean([B]));
+  }
 }
 function seg(el, onChange) {
   let pillEl = $('.seg-pill', el);
@@ -2056,7 +2101,7 @@ function seg(el, onChange) {
 }
 async function swap(box, html, { each = 0.04, y = 8 } = {}) {
   const old = Array.from(box.children);
-  if (old.length && !reduced()) await animate(old, { opacity: 0 }, { duration: 0.15, ease: EASE_IN }).finished;
+  if (old.length && !reduced()) await animate(old, { opacity: 0 }, { duration: 0.15, ease: EASE_IN }).finished.catch(() => {});
   box.innerHTML = html;
   if (reduced()) return;
   const kids = Array.from(box.children).slice(0, 12);
@@ -2082,15 +2127,32 @@ const ch = {
   arg: () => location.hash.slice(1).split(/[/?]/)[1] || ''
 };
 window.CH = ch;
-async function loadPages() {
+const pageLoads = new Map();
+function loadStylesheet(href) {
+  return new Promise(resolve => {
+    if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) { resolve(); return; }
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = href;
+    let done = false;
+    const fin = () => { if (!done) { done = true; resolve(); } };
+    css.addEventListener('load', fin, { once: true });
+    css.addEventListener('error', fin, { once: true });
+    setTimeout(fin, 4000);
+    document.head.appendChild(css);
+  });
+}
+function loadPage(id) {
+  if (pages[id]) return Promise.resolve(true);
+  if (pageLoads.has(id)) return pageLoads.get(id);
   const main = $('.dash-main', views.dashboard);
-  await Promise.all(PAGE_IDS.map(async id => {
+  const p = (async () => {
     try {
-      const mod = (await import(`./pages/${id}.js`)).default;
-      const css = document.createElement('link');
-      css.rel = 'stylesheet';
-      css.href = `pages/${id}.css`;
-      document.head.appendChild(css);
+      const [modRes] = await Promise.all([
+        import(`./pages/${id}.js`),
+        loadStylesheet(`pages/${id}.css`)
+      ]);
+      const mod = modRes.default;
       const el = document.createElement('main');
       el.setAttribute('aria-label', mod.title);
       el.innerHTML = mod.render(ch.D, ch);
@@ -2098,6 +2160,8 @@ async function loadPages() {
         el.id = `view-${id}`;
         el.className = 'view';
         el.dataset.view = id;
+        el.inert = true;
+        el.setAttribute('aria-hidden', 'true');
         views.dashboard.before(el);
         views[id] = el;
         pending[id] = [];
@@ -2110,16 +2174,32 @@ async function loadPages() {
       }
       pages[id] = { mod, el };
       mod.mount?.(el, ch);
-    } catch (err) { console.error(`CampusHub: page "${id}" failed to load`, err); }
-  }));
+      return true;
+    } catch (err) {
+      console.error(`CampusHub: page "${id}" failed to load`, err);
+      pageLoads.delete(id);
+      return false;
+    }
+  })();
+  pageLoads.set(id, p);
+  return p;
 }
+function loadPages() {
+  return Promise.all(PAGE_IDS.map(loadPage));
+}
+
+addEventListener('resize', () => {
+  const cur = pages[page]?.el;
+  if (cur && !cur.hidden) for (const s of $$('.seg', cur)) if (s._seg) s._seg.refresh();
+});
 
 syncToggles(document.body.dataset.mode === 'dark' ? 'dark' : 'light');
 Scene.init();
 paintStrength();
 paintConfirm();
 su.email.closest('.input').classList.toggle('is-valid', !checks.email(su.email.value));
-loadPages().then(() => go(viewFromHash(), { push: false }));
+loadPages();
+go(viewFromHash(), { push: false });
 </script>
 
 </body></html>

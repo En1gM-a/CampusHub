@@ -38,7 +38,7 @@ export function mountMap(stage, root, ch) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.domElement.className = 'm3-canvas';
   renderer.domElement.setAttribute('aria-hidden', 'true');
   const labels = new CSS2DRenderer();
